@@ -1,13 +1,15 @@
 import type { CSSProperties } from 'react'
 import { reveal } from '../hooks/reveal'
-import { Blossom, Bloom, BloomContour, Confetti, Daisy, Leaf, Sprig, Star, Tulip } from './Blooms'
+import { Bloom, BloomContour, Butterfly, Planted, Sticker } from './Blooms'
+import type { StickerName } from './stickers'
 
 /*
  * The diagonal pills and lines of the printed CV, redrawn as SVG.
  * Colours come from theme tokens, so the same shapes serve both versions (fun: the colours of the original PDF).
  * Coordinates are based on the PDF (1092 × 1092 px page), but every diagonal runs at the same 31° slope
  * as the photo's bar (Photo.tsx, rotate(-31)), so all shapes on the page are parallel.
- * Fun version: the bars are sprinkled with stars and confetti, with flowers growing at their edges – like the unicorn card.
+ * Fun version: the bars are sprinkled with stars, sparkles and a butterfly, with flowers at their edges, and little
+ * flowers grow out of the bottom of the page in the bottom-left corner (stickers.ts).
  * Entry animation (data-reveal="corner"): every shape slides in from outside the page along its own
  * direction (`--from`, in SVG units), one after the other.
  */
@@ -45,39 +47,39 @@ export function CornerTopRight() {
       {/* placed along the bar's old 35° slope – turned with the bar to the common 31° */}
       <g className="hidden fun:inline" transform="rotate(4 143 72)" filter="url(#bloom-contour-top-right)" style={from(178, -107)}>
         <Bloom x={148} y={26} s={5} r={10}>
-          <Confetti />
+          <Sticker name="sparkleWhite" />
         </Bloom>
         <Bloom x={198} y={46} s={7}>
-          <Star />
+          <Sticker name="starBig" />
         </Bloom>
-        <Bloom x={177} y={85} s={4} r={30}>
-          <Confetti />
+        <Bloom x={177} y={85} s={4.5} r={30}>
+          <Sticker name="sparklePink" />
         </Bloom>
         <Bloom x={127} y={84} s={5} r={-15}>
-          <Star />
+          <Sticker name="starBig" />
         </Bloom>
-        <Bloom x={230} y={20} s={4} r={60}>
-          <Confetti />
+        <Bloom x={230} y={20} s={4.5} r={-10}>
+          <Sticker name="sparkleWhite" />
         </Bloom>
         <Bloom x={215} y={72} s={9} r={20}>
-          <Blossom petals="red" center="white" />
+          <Sticker name="red" />
         </Bloom>
-        <Bloom x={253} y={38} s={5} r={-20}>
-          <Confetti />
+        <Bloom x={258} y={52} s={12} r={-14}>
+          <Butterfly name="butterflyPurple" />
         </Bloom>
         <Bloom x={289} y={19} s={6} r={15}>
-          <Star />
+          <Sticker name="starPink" />
         </Bloom>
-        <Bloom x={300} y={42} s={8}>
-          <Blossom petals="yellow" center="red" />
+        <Bloom x={312} y={44} s={8}>
+          <Sticker name="yellow" />
         </Bloom>
         {/* at the edge of the bar, like the daisy and the pink flower in the card's corner – high enough to stay
             clear of the name below */}
-        <Bloom x={82} y={84} s={13} r={-30}>
-          <Tulip />
+        <Bloom x={82} y={84} s={10} r={-20}>
+          <Sticker name="pink" />
         </Bloom>
         <Bloom x={104} y={102} s={12}>
-          <Daisy />
+          <Sticker name="daisy" />
         </Bloom>
       </g>
     </svg>
@@ -113,56 +115,54 @@ export function CornerBottomLeft() {
 
       {/* placed along the bar's old 50° slope – turned with the bar to the common 31° */}
       <g className="hidden fun:inline" transform="rotate(18.87 288 65)" filter="url(#bloom-contour-bottom-left)" style={from(-146, 88)}>
-        <Bloom x={296} y={40} s={4} r={-15}>
-          <Confetti />
+        <Bloom x={296} y={40} s={4.5} r={-15}>
+          <Sticker name="sparkleWhite" />
         </Bloom>
         <Bloom x={246} y={69} s={6}>
-          <Star />
+          <Sticker name="starBig" />
         </Bloom>
-        <Bloom x={305} y={99} s={4} r={25}>
-          <Confetti />
+        <Bloom x={305} y={99} s={4.5} r={25}>
+          <Sticker name="sparklePink" />
         </Bloom>
         <Bloom x={268} y={127} s={8} r={10}>
-          <Blossom petals="blue" center="pink" dot="white" />
+          <Sticker name="blue" />
         </Bloom>
         <Bloom x={215} y={121} s={5} r={-10}>
-          <Star />
+          <Sticker name="starPink" />
         </Bloom>
-        <Bloom x={238} y={158} s={4} r={50}>
-          <Confetti />
+        <Bloom x={238} y={158} s={4.5} r={50}>
+          <Sticker name="sparkleWhite" />
         </Bloom>
       </g>
 
-      {/* a little bouquet in the very corner, like the bottom-left of the card */}
+      {/* little flowers growing out of the bottom of the page in the very corner, butterflies above them */}
       <g className="hidden fun:inline" filter="url(#bloom-contour-bottom-left)" style={from(-60, 60)}>
-        <Bloom x={32} y={136} s={34} r={-25}>
-          <Sprig />
+        {GARDEN.map(([name, x, s, r]) => (
+          <Planted key={name} name={name} x={x} y={GROUND} s={s} r={r} />
+        ))}
+        <Bloom x={34} y={92} s={10} r={-16}>
+          <Butterfly name="butterflyBlue" flip />
         </Bloom>
-        <Bloom x={64} y={108} s={17} r={-42}>
-          <Leaf />
+        <Bloom x={176} y={96} s={13} r={18}>
+          <Butterfly name="butterflyOrange" />
         </Bloom>
-        <Bloom x={92} y={98} s={22} r={-10}>
-          <Tulip />
-        </Bloom>
-        <Bloom x={140} y={134} s={18} r={14}>
-          <Tulip />
-        </Bloom>
-        <Bloom x={30} y={84} s={15}>
-          <Daisy />
-        </Bloom>
-        <Bloom x={108} y={156} s={13} r={10}>
-          <Blossom petals="red" center="white" />
-        </Bloom>
-        <Bloom x={66} y={158} s={10}>
-          <Blossom petals="yellow" center="red" />
-        </Bloom>
-        <Bloom x={160} y={92} s={6} r={12}>
-          <Star />
-        </Bloom>
-        <Bloom x={58} y={48} s={5} r={-8}>
-          <Star />
+        <Bloom x={104} y={94} s={4.5} r={12}>
+          <Sticker name="starBig" />
         </Bloom>
       </g>
     </svg>
   )
 }
+
+/** Where the corner flowers' stems end: just below the bottom of the page (the viewBox is 172 high). */
+const GROUND = 178
+
+/** The corner flowers, left to right (name, where the stem leaves the ground, size, lean) – fanning out a little. */
+const GARDEN: [StickerName, number, number, number][] = [
+  ['orangeStem', 24, 12, -14],
+  ['daisyStem', 48, 14, -8],
+  ['tulipLayered', 76, 16, -2],
+  ['blueStem', 103, 13, 5],
+  ['tulip', 127, 15, 10],
+  ['redStem', 152, 12, 16],
+]

@@ -5,7 +5,7 @@ working just like a dark/light theme toggle, in **Hungarian** and **English**.
 
 | Pro | Fun |
 | --- | --- |
-| black & white, pill-shaped section titles, Archivo Black + Montserrat | the colours of the original PDF (pink header, crimson ring, lilac footer) and a page-wide rainbow from crimson at the top to violet at the bottom, with the flowers, stars and confetti of a unicorn card; Short Stack + Kode Mono 🦄 |
+| black & white, pill-shaped section titles fading from black to dark grey down the page, Archivo Black + Montserrat | the colours of the original PDF (pink header, crimson ring, lilac footer) and a page-wide rainbow from crimson at the top to violet at the bottom, with clay-look flower, butterfly and star stickers; Short Stack + Kode Mono 🦄 |
 
 The page has a **header** (photo, name, title, introduction), a two-column body (contact, expertise, languages |
 experience, projects, education) and a **footer** (skill rings in one row, and the small print: a playful one in the
@@ -26,17 +26,28 @@ bun dev          # dev server on http://localhost:2739
 bun run build    # type-check + production build into dist/
 bun run preview  # serve the production build
 bun run lint     # oxlint
+bun run pdf      # after a build: print the four PDFs into dist/cv/ (headless Chrome via Playwright)
 ```
+
+## The PDFs
+
+The PDF button in the toolbar downloads the version and language on screen as a PDF (`Erika-Rostas-CV-<mode>-<lang>.pdf`).
+The four PDFs are made at deploy time by `scripts/pdf.mjs`: headless Chromium (Playwright) prints the built site onto
+A4 pages – the desktop layout, 1180 px wide, scaled to the paper's width, with vector text and without the switches.
+The print rules in `src/index.css` keep blocks whole, give the pages after the first a little room at the top, and put
+the footer at the bottom of the last page. Locally the script uses the installed Chrome or Edge.
 
 ## How the switch works
 
-- `<html data-mode="pro|fun">` holds the current version. Every visit starts in **pro**; only a direct
-  `?mode=fun` link opens the fun one (in the pro version a little bubble under the switch, and a link in the
-  footer, remind visitors that there is a fun version too) (the inline script in `index.html` sets it before the first paint, so there is no flash).
+- `<html data-mode="pro|fun">` holds the current version. Every visit starts in **pro**; a `?mode=fun` link opens
+  the fun one, and a reload keeps the version chosen in that browser tab (sessionStorage – a new visit or a shared link
+  starts in pro again). In the pro version a little bubble under the switch, and a link in the footer, remind visitors
+  that there is a fun version too. The inline script in `index.html` sets it before the first paint, so there is no flash.
 - `src/index.css` defines `@custom-variant fun (...)` – base classes are the pro look, `fun:` overrides them,
   exactly like `dark:`. Colours and fonts are CSS variables that swap per mode (`bg-band-top`, `font-heading`, …).
-- `src/hooks/useMode.ts` toggles the mode (not remembered – a reload goes back to pro)
-  and plays a circular reveal from the switch using the View Transitions API (skipped with reduced motion).
+- `src/hooks/useMode.ts` toggles the mode and plays a circular reveal from the switch using the View Transitions API
+  (touch screens: a quick fade; nothing with reduced motion). The reader stays at the same place (`keepPlace.ts`),
+  and the decorative blocks come in again as on a first visit (`replayDesign` in `reveal.ts`).
 - Every CV block is a `VersionSlot`: all versions *and both languages* are rendered on top of each other (the hidden one is
   `invisible` + `inert`, marked `data-version`, which the `fun:` variant respects). The slot is as tall as the
   taller version, so the bands, title bars and corner shapes are in exactly the same place in both versions and
@@ -50,14 +61,17 @@ bun run lint     # oxlint
   corner shapes slide in from outside the page, the photo ring pops and its bar slides in along the diagonal,
   the colour bands wipe in, section bars grow from the middle, lists rise in one by one, skill rings fill up.
 - Skill rings fill again whenever their version becomes the visible one.
+- Fun version: the butterflies flutter away when the mouse comes close, and now and then while scrolling, then settle
+  back (`src/hooks/butterflies.ts`; each one rests a while after a flight).
 - Nothing moves with `prefers-reduced-motion: reduce`, and nothing is hidden in print.
 - The CV texts live in `src/data/<lang>/pro.ts` and `fun.ts` (same `Cv` type), per-language contact and job
   details in `src/data/<lang>/common.ts`, language-independent bits in `src/data/shared.ts`.
 
 ## How the language switch works
 
-- The page always starts in **English**; only a `?lang=hu` link opens the Hungarian one (combinable with `?mode=pro`).
-- `src/hooks/useLang.ts` switches it (not remembered – a reload goes back to English),
+- A visit starts in **English**; a `?lang=hu` link opens the Hungarian one (combinable with `?mode=fun`), and a reload
+  keeps the language chosen in that tab.
+- `src/hooks/useLang.ts` switches it,
   sets `<html lang>` for hyphenation and screen readers, and cross-fades the page.
 - Interface texts (section titles, labels, tooltips, page title) are in `src/i18n/ui.ts`;
   components read them with `useText()`.
@@ -69,15 +83,16 @@ bun run lint     # oxlint
 src/
   App.tsx              layout: header band, body (2 columns on desktop, stacked on phones), footer band
   components/          Header, Photo, Sidebar, Experience, Skills, Toolbar (switches), Decorations,
-                       Blooms (flowers, stars and confetti of the fun version), Footer (small print),
+                       Blooms + stickers.ts (the fun version's flower, butterfly and star stickers), Footer (small print),
                        VersionSlot (both versions stacked), bands.ts (the colour bands)
   data/en, data/hu     CV content for both versions, per language
   i18n/                interface texts + useText()
   hooks/useMode.ts     the pro ↔ fun switch
   hooks/useLang.ts     the HU ↔ EN switch
   hooks/reveal.ts      scroll-in animations
-  hooks/pageOmbre.ts   the fun page rainbow: title pills, contact icons and bullets coloured by their height
+  hooks/pageOmbre.ts   the page ombre: title pills, contact icons and bullets coloured by their height (fun: a rainbow, pro: black to grey)
   index.css            Tailwind import, theme tokens, `fun:` variant, animations
+  assets/stickers/     the stickers, cut out of one sticker sheet (transparent WebP)
 archive/RikaCV-canva-masked.pdf   the old, outdated print version (not deployed)
 ```
 

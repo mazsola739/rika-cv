@@ -52,41 +52,53 @@
 }
 
 /*
- * Page rainbow of the fun version: title pills, contact icons and flower bullets take the colour of their height
- * on the page – one colour per horizontal band, from crimson at the top through orange, yellow, green, turquoise
- * and blue to violet at the bottom. usePageOmbre (src/hooks/pageOmbre.ts) picks the two neighbouring colours
+ * Page ombre: title pills, contact icons, bullets and the contact button take the colour of their height on the
+ * page – one colour per horizontal band, from the top colour stop (--ombre-0) to the bottom one (--ombre-7).
+ * Fun version: a rainbow from crimson through orange, yellow, green, turquoise and blue to violet; pro version:
+ * a gentle fade from black to dark grey. usePageOmbre (src/hooks/pageOmbre.ts) picks the two neighbouring stops
  * (--ombre-from, --ombre-to) and how far between them the element sits (--ombre-mix).
  */
 [data-ombre] {
   --ombre-color: color-mix(
     in oklch,
-    var(--ombre-from, var(--uni-crimson)),
-    var(--ombre-to, var(--uni-crimson)) var(--ombre-mix, 0%)
+    var(--ombre-from, var(--ombre-0)),
+    var(--ombre-to, var(--ombre-0)) var(--ombre-mix, 0%)
   );
 }
 
 :root,
 [data-version='pro'] {
-  color-scheme: light;
+  color-scheme: only light; /* no forced dark mode (see index.html) */
 
   --c-page: #ffffff;
   --c-ink: #121212;
   --c-band-top: #efefef;
   --c-band-bottom: #efefef;
 
-  /* decorative shapes: the big ones black, the small bars and thin lines in shades of grey */
+  /* decorative shapes: the big ones black, the small bars and thin lines in shades of grey; the bottom-left ones a little
+     lighter, in step with the page ombre fading to grey towards the footer */
   --c-shape: #151515;
   --c-shape-soft: #5c5c5c;
   --c-line: #7d7d7d;
   --c-line-photo-top: #3a3a3a;
   --c-line-photo-bottom: #a3a3a3;
-  --c-shape-bl: #151515;
-  --c-shape-bl-soft: #a3a3a3;
-  --c-line-bl: #5c5c5c;
+  --c-shape-bl: #4d4d4d;
+  --c-shape-bl-soft: #b0b0b0;
+  --c-line-bl: #6e6e6e;
 
-  /* skill rings */
-  --c-ring: #111111;
+  /* skill rings (in the footer: the grey of the bottom of the page ombre, a shade darker than its pills) */
+  --c-ring: #4d4d4d;
   --c-ring-track: #c8d2db;
+
+  /* page ombre (see [data-ombre]): black at the top, fading to mid grey towards the footer (white text stays > 6:1) */
+  --ombre-0: #121212;
+  --ombre-1: #1f1f1f;
+  --ombre-2: #2c2c2c;
+  --ombre-3: #393939;
+  --ombre-4: #464646;
+  --ombre-5: #535353;
+  --ombre-6: #606060;
+  --ombre-7: #606060;
 
   /* half the height of a section title pill (Section.tsx): the header and footer bands end / start at its midline */
   --title-half: 1.375rem;
@@ -114,6 +126,16 @@
 
   --c-ring: var(--uni-plum);
   --c-ring-track: var(--uni-lilac);
+
+  /* page ombre: the rainbow – violet twice, so the last stretch (the footer) is plain violet */
+  --ombre-0: var(--uni-crimson);
+  --ombre-1: var(--uni-tangerine);
+  --ombre-2: var(--uni-sun);
+  --ombre-3: var(--uni-emerald);
+  --ombre-4: var(--uni-aqua);
+  --ombre-5: var(--uni-sky);
+  --ombre-6: var(--uni-violet);
+  --ombre-7: var(--uni-violet);
 
   --ff-display: 'Short Stack', 'Comic Relief', 'Comic Sans MS', cursive;
   --ff-heading: 'Short Stack', 'Comic Relief', 'Comic Sans MS', cursive;
@@ -321,6 +343,14 @@
     opacity: 0;
   }
 
+  /* Revealed by a version switch (revealOnScreen in reveal.ts): straight to the end state, no transition. */
+  [data-instant],
+  [data-instant] *,
+  [data-instant]::before,
+  [data-instant] *::before {
+    transition: none !important;
+  }
+
   /* Skill rings stay empty until the list is revealed. */
   [data-reveal]:not([data-shown]) .skill-ring {
     stroke-dasharray: 0 100;
@@ -364,6 +394,13 @@
 /* The flowers (not the bullets) have a faint, very thin dark contour (corners: the same as an SVG filter, BloomContour in Blooms.tsx). */
 .bloom-contour {
   filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.55));
+}
+
+/* Butterflies (Butterfly in Blooms.tsx, useButterflies): they turn and flap their wings around their own centre. */
+[data-butterfly],
+[data-butterfly] > g {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .bullets > li {
@@ -435,5 +472,46 @@
 @keyframes fun-hint-nod {
   50% {
     translate: 0 -0.25rem;
+  }
+}
+
+/*
+ * Print and the downloadable PDFs (scripts/pdf.mjs): A4, the first page bleeding to its top edge (header band, corner
+ * shapes), the following ones with a little room at the top; every block kept whole; colours as on screen.
+ * The PDF script sets data-pdf on <html> with --pdf-height (the whole pages' height): the footer then sits at the
+ * bottom of the last page, with the bottom-left shapes.
+ */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 0 0;
+  }
+  @page :first {
+    margin-top: 0;
+  }
+
+  html {
+    print-color-adjust: exact;
+  }
+
+  section > h2 {
+    break-after: avoid;
+  }
+  article,
+  figure,
+  li,
+  .cv-footer {
+    break-inside: avoid;
+  }
+
+  [data-pdf] .cv-page {
+    min-height: var(--pdf-height);
+  }
+  [data-pdf] .cv-footer {
+    position: absolute;
+    right: var(--px);
+    bottom: var(--pb);
+    left: var(--px);
+    margin: 0;
   }
 }
