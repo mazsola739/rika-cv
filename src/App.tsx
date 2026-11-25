@@ -71,7 +71,8 @@ export default function App() {
             {/* Desktop: leave room for the diagonal bar coming out of the photo. */}
             <div className="order-3 flex flex-col gap-8 lg:order-none lg:mt-[calc(30cqw+var(--photo)*0.27+1.75rem)]">
               <VersionSlot mode={mode} lang={lang}>{(version, l) => <ContactSection contact={cvs[version][l].contact} />}</VersionSlot>
-              <VersionSlot mode={mode} lang={lang}>
+              {/* Not stacked: the fun list is longer, and would leave a gap under the pro one. */}
+              <VersionSlot mode={mode} lang={lang} stacked={false}>
                 {(version, l) => <ListSection titleKey="expertise" items={cvs[version][l].expertise} />}
               </VersionSlot>
               <VersionSlot mode={mode} lang={lang}>
@@ -94,13 +95,33 @@ export default function App() {
               {(version, l) => <Header cv={cvs[version][l]} />}
             </VersionSlot>
             {/* lg:mt-14 (3.5rem): the header band ends at the work experience title's midline (bands.ts) */}
+            {/*
+              Pro: the own projects first (the board game is the main portfolio piece), then the development work, then
+              the other jobs in a section of their own. Fun: all the jobs, then the projects. Each section only shows in
+              the version it belongs to.
+            */}
             <div className="order-4 flex flex-col gap-8 lg:order-none lg:mt-14">
+              {mode === 'pro' && (
+                <VersionSlot mode={mode} lang={lang} stacked={false}>
+                  {(version, l) => version === 'pro' && <ProjectsSection projects={cvs[version][l].projects} />}
+                </VersionSlot>
+              )}
               <VersionSlot mode={mode} lang={lang} stacked={false}>
                 {(version, l) => <ExperienceSection jobs={cvs[version][l].experience} />}
               </VersionSlot>
-              <VersionSlot mode={mode} lang={lang} stacked={false}>
-                {(version, l) => <ProjectsSection projects={cvs[version][l].projects} />}
-              </VersionSlot>
+              {mode === 'pro' && (
+                <VersionSlot mode={mode} lang={lang} stacked={false}>
+                  {(version, l) => {
+                    const other = cvs[version][l].otherExperience
+                    return version === 'pro' && other && <ExperienceSection jobs={other} other />
+                  }}
+                </VersionSlot>
+              )}
+              {mode === 'fun' && (
+                <VersionSlot mode={mode} lang={lang} stacked={false}>
+                  {(version, l) => version === 'fun' && <ProjectsSection projects={cvs[version][l].projects} />}
+                </VersionSlot>
+              )}
               <VersionSlot mode={mode} lang={lang} stacked={false}>
                 {(version, l) => <EducationSection items={cvs[version][l].education} />}
               </VersionSlot>

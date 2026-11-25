@@ -14,6 +14,8 @@ export interface Contact {
   linkedin: string
   /** Shown instead of the LinkedIn address (fun version); the link still goes to the profile. */
   linkedinLabel?: string
+  /** Display form, e.g. `github.com/someone` */
+  github: string
 }
 
 export interface Job {
@@ -29,6 +31,12 @@ export interface Job {
   project?: string[]
   /** "Key Achievements and Responsibilities" bullets. */
   achievements?: string[]
+}
+
+/** A group of related skills, without levels (the pro version's skills summary). */
+export interface SkillGroup {
+  label: string
+  items: string[]
 }
 
 export interface Education {
@@ -55,10 +63,15 @@ export interface Cv {
   expertise: string[]
   languages: string[]
   experience: Job[]
-  /** Hobby projects, laid out like jobs (`company` = project, `location` = kind of project). */
+  /** Pro version: work outside software development, in its own section after the development experience. */
+  otherExperience?: Job[]
+  /** Own projects, laid out like jobs (`company` = project, `location` = kind of project). */
   projects: Job[]
   education: Education[]
+  /** Skill rings in the footer (self-rated in the pro version, playful in the fun one). */
   skills: Skill[]
+  /** Skill groups without levels: the plain-text CV's Skills section (PlainCv.tsx). */
+  skillGroups?: SkillGroup[]
   /** Fun version: the cats of the code review board, under the languages (no photo yet: caption only). */
   helpers?: { title: string; photo?: string; alt: string; caption: string }
   /** "Contact me" in the footer: a short line and a button that starts an e-mail (with this subject). */

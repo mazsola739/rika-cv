@@ -42,10 +42,10 @@ function JobEntry({ job }: { job: Job }) {
   )
 }
 
-export function ExperienceSection({ jobs }: { jobs: Job[] }) {
+export function ExperienceSection({ jobs, other = false }: { jobs: Job[]; other?: boolean }) {
   const titles = useSectionTitles()
   return (
-    <Section title={titles.experience}>
+    <Section title={other ? titles.otherExperience : titles.experience}>
       <div className="space-y-6">
         {/* Index keys: the entries stay mounted when the language changes, so they don't animate in again. */}
         {jobs.map((job, index) => (
@@ -56,7 +56,7 @@ export function ExperienceSection({ jobs }: { jobs: Job[] }) {
   )
 }
 
-/** Hobby projects – same layout as a job (name, kind, period, role, description, bullets). */
+/** Own projects – same layout as a job (name, kind, period, role, description, bullets). */
 export function ProjectsSection({ projects }: { projects: Job[] }) {
   const titles = useSectionTitles()
   return (
