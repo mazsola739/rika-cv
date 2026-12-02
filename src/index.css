@@ -270,19 +270,22 @@
     translate: 0 1rem;
   }
 
-  /* Section title bars grow out of their middle. */
+  /*
+   * Pro: section title bars wipe in from the left, like the colour bands, their round end leading (the clip keeps the
+   * pill's own rounding) – and slide a little to the right as they come.
+   */
   [data-reveal='section'] > h2 {
-    clip-path: inset(0);
+    clip-path: inset(0 round 9999px);
     transition:
-      clip-path 800ms var(--reveal-ease),
-      opacity 400ms ease-out;
+      clip-path 900ms var(--reveal-ease),
+      translate 900ms var(--reveal-ease);
   }
   [data-reveal='section']:not([data-shown]) > h2 {
-    clip-path: inset(0 50%);
-    opacity: 0;
+    clip-path: inset(0 100% 0 0 round 9999px);
+    translate: -1.5rem 0;
   }
 
-  /* Fun: the title pills bounce in (a little too big, then settle) instead of growing out of their middle. */
+  /* Fun: the title pills bounce in (a little too big, then settle) instead of wiping in. */
   [data-reveal='section'] > h2 {
     @variant fun {
       clip-path: none;
@@ -294,29 +297,9 @@
   [data-reveal='section']:not([data-shown]) > h2 {
     @variant fun {
       clip-path: none;
+      translate: none;
       scale: 0.4;
       opacity: 0;
-    }
-  }
-
-  /* Fun: the flowers at the ends of the title pills turn slowly as the page scrolls – the left ones one way, the right ones the other. */
-  @supports (animation-timeline: scroll()) {
-    h2 > svg [data-bloom] {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: title-bloom-spin linear both;
-      animation-timeline: scroll(root);
-    }
-    h2 > svg:last-of-type [data-bloom] {
-      animation-direction: reverse;
-    }
-  }
-  @keyframes title-bloom-spin {
-    from {
-      rotate: 0deg;
-    }
-    to {
-      rotate: 720deg;
     }
   }
 
@@ -566,46 +549,5 @@
     bottom: var(--pb);
     left: var(--px);
     margin: 0;
-  }
-}
-
-/*
- * Reading progress (ScrollProgress.tsx): a thin line across the top of the window that grows with the scroll position.
- * Only where scroll-driven animations exist; with reduced motion it still shows, it just follows the scroll.
- */
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 60;
-    height: 3px;
-    transform-origin: left;
-    background: linear-gradient(to right, #151515, #f2122e);
-    pointer-events: none;
-    animation: scroll-progress linear both;
-    animation-timeline: scroll(root);
-
-    @variant fun {
-      height: 4px;
-      background: linear-gradient(
-        to right,
-        var(--uni-crimson),
-        var(--uni-hotpink),
-        var(--uni-orange),
-        var(--uni-yellow),
-        var(--uni-leaf),
-        var(--uni-turquoise),
-        var(--uni-purple)
-      );
-    }
-  }
-
-  @keyframes scroll-progress {
-    from {
-      scale: 0 1;
-    }
-    to {
-      scale: 1 1;
-    }
   }
 }

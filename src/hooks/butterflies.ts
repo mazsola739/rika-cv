@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 
 /*
- * The butterflies of the fun version (`Butterfly` in Blooms.tsx): when the mouse comes close, one flutters away from it
- * and settles back on its spot (then rests a while before it flies again). Fast scrolling startles the ones on screen:
- * they take off and hover, flapping, while the page moves – and land back on their spots once the scrolling stops.
+ * The butterflies of the fun version (`Butterfly` in Blooms.tsx) now and then fly off: when the mouse comes close, one
+ * flutters away from it, and while scrolling one sometimes takes off – then it settles back on its spot. Kept rare:
+ * every butterfly rests a while after a flight, and scrolling only startles one every so often.
  */
 
 /** How close (px, beyond the butterfly's own size) the pointer may come before it flies off. */
@@ -11,12 +11,9 @@ const NEAR = 40
 const FLIGHT_MS = 2600
 /** Rest after landing before the same butterfly flies again. */
 const REST_MS = 3000
-/** Scrolling faster than this (px per ms) startles the butterflies on screen. */
-const FAST = 1.2
-/** Scrolling has stopped once no scroll event came for this long (ms). */
-const SETTLE_MS = 180
-const LIFT_MS = 350
-const LAND_MS = 900
+/** Scrolling: a chance of one take-off every this many px. */
+const SCROLL_STEP = 500
+const SCROLL_CHANCE = 0.4
 
 const restingUntil = new WeakMap<Element, number>()
 
@@ -69,36 +66,6 @@ function fly(butterfly: SVGGElement, x: number, y: number, distance: number) {
   })
 }
 
-/** The butterflies up in the air because of fast scrolling, with their take-off and flapping animations. */
-const airborne = new Map<SVGGElement, { lift: Animation; flap: Animation | undefined }>()
-
-/** Fast scrolling: `butterfly` takes off – a little up and to one side, turned – and hovers there, flapping. */
-function liftOff(butterfly: SVGGElement) {
-  if (airborne.has(butterfly)) return
-  // one that is flying away from the mouse just keeps flying
-  if (butterfly.getAnimations().length) return
-  const side = Math.random() < 0.5 ? -1 : 1
-  const up = `translate(${side * (4 + Math.random() * 6)}px, ${-(10 + Math.random() * 8)}px) rotate(${side * (10 + Math.random() * 10)}deg)`
-  const lift = butterfly.animate([{ transform: 'none' }, { transform: up }], { duration: LIFT_MS, easing: 'ease-out', fill: 'forwards' })
-  const flap = butterfly.firstElementChild?.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0.45)' }, { transform: 'scaleX(1)' }], {
-    duration: 170,
-    iterations: Infinity,
-  })
-  airborne.set(butterfly, { lift, flap })
-}
-
-/** Scrolling stopped: every butterfly in the air glides back down to its spot, and folds its wings there. */
-function landAll() {
-  for (const [butterfly, { lift, flap }] of airborne) {
-    const from = getComputedStyle(butterfly).transform
-    lift.cancel()
-    const land = butterfly.animate([{ transform: from }, { transform: 'none' }], { duration: LAND_MS, easing: 'ease-in-out' })
-    land.onfinish = () => flap?.cancel()
-    restingUntil.set(butterfly, performance.now() + LAND_MS)
-  }
-  airborne.clear()
-}
-
 /** Lets the butterflies react to the mouse and to scrolling – only while `active` (fun version), never with reduced motion. */
 export function useButterflies(active: boolean) {
   useEffect(() => {
@@ -124,16 +91,18 @@ export function useButterflies(active: boolean) {
     }
 
     let lastY = window.scrollY
-    let lastTime = performance.now()
-    let settle = 0
+    let travelled = 0
     const onScroll = () => {
-      const now = performance.now()
-      const speed = Math.abs(window.scrollY - lastY) / Math.max(now - lastTime, 1)
+      travelled += Math.abs(window.scrollY - lastY)
       lastY = window.scrollY
-      lastTime = now
-      if (speed > FAST) for (const butterfly of visibleButterflies()) liftOff(butterfly)
-      clearTimeout(settle)
-      settle = window.setTimeout(landAll, SETTLE_MS)
+      if (travelled < SCROLL_STEP) return
+      travelled = 0
+      if (Math.random() > SCROLL_CHANCE) return
+      const butterflies = visibleButterflies()
+      const butterfly = butterflies[Math.floor(Math.random() * butterflies.length)]
+      if (!butterfly) return
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.6 // upwards, give or take
+      fly(butterfly, Math.cos(angle), Math.sin(angle), 26 + Math.random() * 14)
     }
 
     window.addEventListener('pointermove', onPointerMove, { passive: true })
@@ -142,8 +111,6 @@ export function useButterflies(active: boolean) {
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('scroll', onScroll)
       cancelAnimationFrame(frame)
-      clearTimeout(settle)
-      landAll()
     }
   }, [active])
 }
