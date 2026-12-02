@@ -109,9 +109,9 @@ export const ui = {
     funSections: {
       contact: 'Ping me',
       expertise: 'Superpowers',
-      languages: 'Snack lingo',
+      languages: 'Tower of Babel',
       experience: 'Things I passed off as work',
-      otherExperience: 'Things I passed off as work',
+      otherExperience: 'Where the money moves',
       projects: 'What I do for free',
       education: 'Padawan years',
       skills: 'Battery levels',
@@ -121,7 +121,7 @@ export const ui = {
     languageName: 'Magyar',
     switchToLanguage: 'Váltás magyar nyelvre',
     documentTitle: {
-      pro: 'Rostás Erika – Full-stack fejlesztő | AI-asszisztált szoftverfejlesztés',
+      pro: 'Rostás Erika – Full-stack fejlesztő | AI-támogatott szoftverfejlesztés',
       fun: 'Rostás „Rika” Erika – Full-stack unikornis 🦄',
     },
 
@@ -162,10 +162,10 @@ export const ui = {
     funSections: {
       contact: 'Ping me',
       expertise: 'Szupererők',
-      languages: 'Kajanyelvek',
+      languages: 'Bábeli zűrzavar',
       experience: 'Amit munkának tettettem',
-      otherExperience: 'Amit munkának tettettem',
-      projects: 'Amit ingyen is csinálok',
+      otherExperience: 'Ahol a pénz forog',
+      projects: 'Amit ingyen csinálok',
       education: 'Padawan-évek',
       skills: 'Töltöttség',
     },

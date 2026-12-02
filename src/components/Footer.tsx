@@ -14,12 +14,15 @@ interface CopyrightProps {
   hint?: { label: string; href: string; onClick: (origin: Point) => void }
 }
 
-/** The small print at the very bottom of the page: serious in the pro version, playful in the fun one. */
+/**
+ * The small print at the very bottom of the page: serious in the pro version, playful in the fun one. ʚїɞ before the name:
+ * the little butterfly Rika used to send in chats (the favicon too).
+ */
 export function Copyright({ text, hint }: CopyrightProps) {
   return (
     <p className="text-center text-xs leading-relaxed">
       <span className="opacity-75 fun:opacity-90">
-        © {year} {text}
+        © {year} ʚїɞ {text}
       </span>
       {hint && (
         <>
@@ -60,7 +63,7 @@ export function ContactCta({ email, cta, onOpen }: { email: string; cta: Cv['con
         }}
         aria-haspopup={onOpen ? 'dialog' : undefined}
         data-ombre
-        className="flex h-11 items-center justify-center gap-2.5 rounded-full bg-(--ombre-color) px-6 font-heading text-sm font-semibold tracking-[0.2em] text-page uppercase shadow-md transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink fun:text-white"
+        className="flex h-11 items-center justify-center gap-2.5 rounded-full bg-(--ombre-color) px-6 font-heading text-sm font-semibold tracking-[0.2em] text-page uppercase shadow-md transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink fun:text-white text-contour"
       >
         <MailIcon className="size-5" />
         {cta.button}
