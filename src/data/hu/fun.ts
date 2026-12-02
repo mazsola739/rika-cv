@@ -7,7 +7,7 @@ export const funHu: Cv = {
   title: 'Full-stack unikornis',
   tagline: 'Csapatjátékos / Örök béta / Szerény-Elszánt-Okos / ENTP',
   summary:
-    '2021-ben front-endesként kezdtem, aztán kíváncsi lettem, mi van a gomb mögött – ma már azt is én építem. Azért lettem programozó, mert szeretek enni, és azért keresek munkát, mert ez azóta sem változott. Claude-dal páros programozunk: a billentyűzet közös, a felelősség az enyém.',
+    '2021-ben front-endesként kezdtem, aztán kíváncsi lettem, mi lakik a gombok mögött – azóta azt is én építem. Azért lettem programozó, mert nem szeretnék éhen halni, és azért keresek munkát, mert ez azóta sem változott. Hogy az AI segít nekem, vagy én neki, azt még nem döntöttük el – a billentyűzet mindenesetre közös.',
   photo: {
     src: photos.fun,
     alt: 'Erika a hátán fekszik, az arcát a kezei mögé rejti, élénkpiros haja szétterül, mellette pixeles szövegbuborék: „I’m a unicorn”',
@@ -39,12 +39,12 @@ export const funHu: Cv = {
       location: 'Napfényes Szeged',
       period: 'Egy év, ami háromnak tűnt',
       role: 'Kávé-kód átalakító',
-      intro: 'Egy bank belső alkalmazásán dolgoztam, egy külföldi ügyfél csapatában. Korábban egy bank készpénzét kezeltem, itt már a state-jét.',
+      intro: 'Egy bank belső appján dolgoztam. Korábban a bank pénzét számoltam, itt már csak a gombjait.',
       highlights: [
-        'Komponenseket írtam, az egyszerűtől a „ki írta ezt?”-ig (git blame: én).',
-        'Segítettem leporolni a régi eszközöket – a buildet még a dinoszauruszok konfigurálták.',
-        'Megtanultam, hogy a sprint két legoptimistább szava: „kis módosítás”.',
-        'És azt is, hogyan kell angolul mondani, hogy „majdnem kész”.',
+        'Komponenseket gyártottam, az egyszerűtől a „ki írta ezt?”-ig – aztán kiderült, hogy én.',
+        'Megtanultam, hogy a programozók legnagyobb hazugsága: „ez csak egy kis módosítás”.',
+        'A meetingeken angolul bólogattam – egész jól megy.',
+        'A „majdnem kész” mondatot három nyelven is tudom: magyarul, angolul és Jirául.',
       ],
     },
     {
@@ -53,11 +53,11 @@ export const funHu: Cv = {
       location: 'Még mindig Szeged',
       period: 'A juniorévek',
       role: 'Junior favágó',
-      intro: 'Egy építőipari cég mobilappján dolgoztam: mások házakat, én komponenseket építettem – sisak helyett fejhallgatóban.',
+      intro: 'Egy építőipari cég mobilappján kezdtem: mások házakat építettek, én gombokat – sisak helyett fejhallgatóban.',
       highlights: [
-        'Kaptam a fát, vágtam a fát: komponenst komponens után, amíg a seniorok a nagy döntéseket hozták.',
-        'Unit teszteket írtam, mert a „nálam működik” nem számít műszaki átadásnak.',
-        'Az új csapattagoknak megmutattam, hol a bejárat, hol a kávé és hol a dokumentáció – ebben a sorrendben.',
+        'Kaptam a fát, vágtam a fát: gombot gomb után, amíg a seniorok a nagy döntéseket hozták.',
+        'Teszteket írtam, hogy a „nálam működik” ne csak nálam működjön.',
+        'Az újaknak megmutattam, hol a kávé és hol a dokumentáció – a sorrend nem véletlen.',
       ],
     },
   ],
@@ -67,11 +67,10 @@ export const funHu: Cv = {
       company: 'Valutabirodalom Kft.',
       period: 'Még mindig számolok',
       role: 'Pénzdíler',
-      intro:
-        'Kiderült, hogy a pénzt is lehet refaktorálni: egy ötezresből két kétezres és egy ezres lesz, bug nélkül. Nappal valutát váltok, este üzemmódot.',
+      intro: 'Nappal valutát váltok, este üzemmódot: pénztárosból programozó leszek.',
       highlights: [
         'Én vagyok a kereskedő NPC a város kapujában: hozod az eurót, viszed a forintot – alkudni nem lehet.',
-        'A kalandozók a világ minden tájáról érkeznek, de a resource-csere nálam mindig balanszolt.',
+        'Fejben gyorsabban számolok, mint a gép – a gép ezt nem tudja, és jobb is így.',
       ],
     },
     {
@@ -79,7 +78,7 @@ export const funHu: Cv = {
       company: 'Fort Knox',
       period: 'Öt aranyév',
       role: 'Főkincstárnok',
-      intro: 'A széf kulcsa volt az első access tokenem: kézzelfogható, nem jár le, és nagyon nem akartam elveszíteni.',
+      intro: 'Öt évig vigyáztam más pénzére – a sajátomra azóta sem ilyen gondosan.',
       highlights: [
         'A céh kincstárnokaként minden lootot átvettem, megszámoltam és elzártam – estére mindig stimmelt az inventory.',
         'Napi quest: arany be, arany ki, és egyetlen érme sem tűnhetett el a ládából.',
@@ -95,12 +94,12 @@ export const funHu: Cv = {
       period: 'Folyt. köv.',
       role: 'Főnök, gyakornok és takarító egy személyben',
       intro:
-        '2023 óta építem egy szociális dedukciós társasjáték online változatát. A játékosoknak azt kell kitalálniuk, kiben bízhatnak – nekem azt, melyik WebSocket-üzenetben.',
+        '2023 óta építem egy titkos identitású, blöffölős társasjáték online játszható változatát, ahol senki sem bízhat senkiben – én a saját kódomban sem.',
       highlights: [
-        'Az alapokat még kézzel raktam le, ma már Claude is besegít: ő gépel gyorsabban, én döntök.',
-        'Hangchat is van benne, úgyhogy a gyanakvás immár peer-to-peer.',
-        'Több mint 2400 commit – és mindegyik „utolsó simítás” volt.',
-        'Hétvégén a barátaim tesztelik a játékot, hétköznap a bugok tesztelnek engem.',
+        'Az alapokat még kézzel raktam le, ma már az AI is besegít – vitatkozni is vele szoktam.',
+        'Van benne hangchat is, hogy a gyanúsítgatást ne kelljen begépelni.',
+        'Több mint 2400 commit, és mindegyik azt üzeni: „most már tényleg kész”.',
+        'A barátaim hétvégente tesztelik, és mindig azt mondják, hogy jó – de hát ez egy blöffölős játék.',
       ],
     },
   ],

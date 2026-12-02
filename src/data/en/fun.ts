@@ -7,7 +7,7 @@ export const funEn: Cv = {
   title: 'Full-stack unicorn',
   tagline: 'Team player / Perpetual beta / Humble-Hungry-Smart / ENTP',
   summary:
-    'I started on the front end in 2021, then got curious about what happens behind the button – now I build that too. I became a programmer because I like to eat, and I’m job hunting because that hasn’t changed. Claude and I pair-program: we share the keyboard, the responsibility is mine.',
+    'I started on the front end in 2021, then got curious about what lives behind the buttons – now I build that too. I became a programmer because I’d rather not starve, and I’m job hunting because that hasn’t changed. Whether the AI helps me or I help the AI, we haven’t decided yet – either way, we share the keyboard.',
   photo: {
     src: photos.fun,
     alt: 'Erika lying on her back, hiding her face behind her hands, bright red hair fanned out, with a pixel speech bubble saying “I’m a unicorn”',
@@ -39,12 +39,12 @@ export const funEn: Cv = {
       location: 'Sunny Szeged',
       period: 'One year that felt like three',
       role: 'Coffee-to-Code Converter',
-      intro: "I worked on a bank's internal app, in a foreign client's team. I used to handle a bank's cash; this time I was handling its state.",
+      intro: "I worked on a bank's internal app. I used to count the bank's money; here I only counted its buttons.",
       highlights: [
-        "I wrote components, from simple to 'who wrote this?' (git blame: me).",
-        'I helped dust off the old tooling – the build had been configured by dinosaurs.',
-        "I learned that the two most optimistic words in a sprint are 'tiny change'.",
-        "And how to say 'almost done' with a straight face.",
+        "I built components, from simple to 'who wrote this?' – which turned out to be me.",
+        "I learned the biggest lie in programming: 'it's just a tiny change'.",
+        'I nodded along in English in the meetings – getting pretty good at it.',
+        "I can say 'almost done' in three languages: Hungarian, English and Jira.",
       ],
     },
     {
@@ -53,11 +53,11 @@ export const funEn: Cv = {
       location: 'Still sunny Szeged',
       period: 'Junior era',
       role: 'Junior Lumberjack',
-      intro: "I worked on a construction company's mobile app: other people built houses, I built components – in headphones instead of a hard hat.",
+      intro: "I started on a construction company's mobile app: other people built houses, I built buttons – in headphones instead of a hard hat.",
       highlights: [
-        'They brought the logs, I chopped them: component after component, while the seniors made the big calls.',
-        "I wrote unit tests, because 'works on my machine' doesn't count as a handover.",
-        'I showed new teammates where the front door was, where the coffee was and where the docs were – in that order.',
+        'They brought the logs, I chopped them: button after button, while the seniors made the big calls.',
+        "I wrote tests, so that 'works on my machine' would work on other machines too.",
+        'I showed the newcomers where the coffee was and where the docs were – the order is no accident.',
       ],
     },
   ],
@@ -67,11 +67,10 @@ export const funEn: Cv = {
       company: 'The Currency Empire Ltd.',
       period: 'Still counting',
       role: 'Money Dealer',
-      intro:
-        'Turns out money can be refactored too: one big note goes in, a handful of small ones come out, zero bugs. By day I exchange currencies; by night I switch modes.',
+      intro: 'By day I exchange currencies, by night I switch modes: from cashier to programmer.',
       highlights: [
         "I'm the merchant NPC at the city gate: bring your euros, leave with forints – no haggling.",
-        'Adventurers arrive from every corner of the map, but the resource trade at my counter is always balanced.',
+        "I do the maths in my head faster than the machine – the machine doesn't know, and it's better that way.",
       ],
     },
     {
@@ -79,7 +78,7 @@ export const funEn: Cv = {
       company: 'Fort Knox',
       period: 'Five golden years',
       role: 'Chief Treasurer',
-      intro: 'The vault key was my first access token: physical, non-expiring, and definitely not something I wanted to lose.',
+      intro: "For five years I looked after other people's money – I've never been that careful with my own.",
       highlights: [
         "As the guild's treasurer I took in all the loot, counted it and locked it away – by evening the inventory always added up.",
         'Daily quest: gold in, gold out, and not a single coin may vanish from the chest.',
@@ -95,12 +94,12 @@ export const funEn: Cv = {
       period: 'To be continued',
       role: 'CEO, intern and cleaner in one',
       intro:
-        "Since 2023 I've been building an online social deduction board game. The players have to work out whom they can trust; I have to work out which WebSocket message to trust.",
+        "Since 2023 I've been building an online version of a secret identity bluffing board game, where nobody can trust anybody – not even me my own code.",
       highlights: [
-        'I laid the foundations by hand; these days Claude helps out: it types faster, I make the calls.',
-        "There's voice chat too, so suspicion is now peer-to-peer.",
-        "Over 2,400 commits – and every one of them was 'the final touch'.",
-        'On weekends my friends test the game; on weekdays the bugs test me.',
+        'I laid the foundations by hand; these days AI helps out too – I argue with it as well.',
+        "There's voice chat too, so the accusations don't have to be typed.",
+        "Over 2,400 commits, and every one of them says 'now it's really done'.",
+        "My friends test it on weekends and always say it's good – but then, it is a bluffing game.",
       ],
     },
   ],
