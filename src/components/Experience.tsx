@@ -24,7 +24,7 @@ function JobEntry({ job }: { job: Job }) {
       </header>
 
       {job.intro && <p className="leading-relaxed hyphens-auto sm:text-justify">{job.intro}</p>}
-      {job.highlights && <BulletList items={job.highlights} />}
+      {job.highlights && <BulletList items={job.highlights} animate />}
 
       {job.project && (
         <>

@@ -7,6 +7,7 @@ import { ContactCta, Copyright } from './components/Footer'
 import { Header } from './components/Header'
 import { Photo } from './components/Photo'
 import { ContactSection, HelpersSection, ListSection } from './components/Sidebar'
+import { ScrollProgress } from './components/ScrollProgress'
 import { SkillsSection } from './components/Skills'
 import { Toolbar } from './components/Toolbar'
 import { VersionSlot } from './components/VersionSlot'
@@ -46,6 +47,7 @@ export default function App() {
   return (
     <LangContext value={lang}>
       <div className="min-h-dvh overflow-x-clip bg-page font-body text-[0.9375rem] text-ink antialiased fun:text-[0.8125rem]">
+        <ScrollProgress />
         <Toolbar mode={mode} lang={lang} onToggleMode={toggleMode} onToggleLang={toggleLang} />
 
         {/*

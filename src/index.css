@@ -282,6 +282,44 @@
     opacity: 0;
   }
 
+  /* Fun: the title pills bounce in (a little too big, then settle) instead of growing out of their middle. */
+  [data-reveal='section'] > h2 {
+    @variant fun {
+      clip-path: none;
+      transition:
+        scale 750ms cubic-bezier(0.34, 1.7, 0.64, 1),
+        opacity 300ms ease-out;
+    }
+  }
+  [data-reveal='section']:not([data-shown]) > h2 {
+    @variant fun {
+      clip-path: none;
+      scale: 0.4;
+      opacity: 0;
+    }
+  }
+
+  /* Fun: the flowers at the ends of the title pills turn slowly as the page scrolls – the left ones one way, the right ones the other. */
+  @supports (animation-timeline: scroll()) {
+    h2 > svg [data-bloom] {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: title-bloom-spin linear both;
+      animation-timeline: scroll(root);
+    }
+    h2 > svg:last-of-type [data-bloom] {
+      animation-direction: reverse;
+    }
+  }
+  @keyframes title-bloom-spin {
+    from {
+      rotate: 0deg;
+    }
+    to {
+      rotate: 720deg;
+    }
+  }
+
   /* Colour bands wipe in from the left. */
   [data-reveal='band']::before {
     clip-path: inset(0);
@@ -528,5 +566,46 @@
     bottom: var(--pb);
     left: var(--px);
     margin: 0;
+  }
+}
+
+/*
+ * Reading progress (ScrollProgress.tsx): a thin line across the top of the window that grows with the scroll position.
+ * Only where scroll-driven animations exist; with reduced motion it still shows, it just follows the scroll.
+ */
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 3px;
+    transform-origin: left;
+    background: linear-gradient(to right, #151515, #f2122e);
+    pointer-events: none;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+
+    @variant fun {
+      height: 4px;
+      background: linear-gradient(
+        to right,
+        var(--uni-crimson),
+        var(--uni-hotpink),
+        var(--uni-orange),
+        var(--uni-yellow),
+        var(--uni-leaf),
+        var(--uni-turquoise),
+        var(--uni-purple)
+      );
+    }
+  }
+
+  @keyframes scroll-progress {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 1 1;
+    }
   }
 }
