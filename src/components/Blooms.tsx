@@ -86,16 +86,16 @@ export function Planted({ name, x, y, s, r = 0 }: { name: StickerName; x: number
 }
 
 /**
- * Little flowers at both ends of a section title pill (fun version, from small tablets up – on phones the title
- * needs the room). They stay inside the pill: the title's reveal animation clips everything outside it.
+ * Little flowers at both ends of a section title pill (fun version; a little smaller on phones, where the title keeps
+ * clear of them, see Section.tsx). They stay inside the pill: the title's reveal animation clips everything outside it.
  * Like every flower, they have a faint, very thin dark contour (`.bloom-contour` in index.css).
  */
 export function TitleBlooms() {
   const svg =
-    'bloom-contour pointer-events-none absolute top-1/2 hidden h-[1.9em] -translate-y-1/2 overflow-visible fun:sm:block'
+    'bloom-contour pointer-events-none absolute top-1/2 hidden h-[1.5em] -translate-y-1/2 overflow-visible fun:block sm:h-[1.9em]'
   return (
     <>
-      <svg aria-hidden viewBox="0 0 56 32" className={`${svg} left-3`}>
+      <svg aria-hidden viewBox="0 0 56 32" className={`${svg} left-1.5 sm:left-3`}>
         <Bloom x={14} y={16} s={11} r={-10}>
           <Sticker name="daisy" />
         </Bloom>
@@ -106,7 +106,7 @@ export function TitleBlooms() {
           <Sticker name="sparkleWhite" />
         </Bloom>
       </svg>
-      <svg aria-hidden viewBox="0 0 56 32" className={`${svg} right-3`}>
+      <svg aria-hidden viewBox="0 0 56 32" className={`${svg} right-1.5 sm:right-3`}>
         <Bloom x={42} y={16} s={10} r={12}>
           <Sticker name="yellow" />
         </Bloom>
