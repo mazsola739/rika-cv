@@ -121,7 +121,7 @@ export const ui = {
     languageName: 'Magyar',
     switchToLanguage: 'Váltás magyar nyelvre',
     documentTitle: {
-      pro: 'Rostás Erika – Full-stack fejlesztő | AI-asszisztált szoftverfejlesztés',
+      pro: 'Rostás Erika – Full-stack fejlesztő | AI-támogatott szoftverfejlesztés',
       fun: 'Rostás „Rika” Erika – Full-stack unikornis 🦄',
     },
 

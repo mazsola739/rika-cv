@@ -4,13 +4,13 @@ import type { Cv } from '../types'
 
 export const proHu: Cv = {
   name: 'Rostás Erika',
-  title: 'Full-stack fejlesztő | AI-asszisztált szoftverfejlesztés',
+  title: 'Full-stack fejlesztő | AI-támogatott szoftverfejlesztés',
   summary:
-    'Full-stack fejlesztő vagyok, nagyvállalati tapasztalattal és AI-asszisztált fejlesztési szemlélettel. Fő technológiáim a React, a TypeScript, a Node.js és az Express. Az EPAM Systemsnél két évig nemzetközi ügyfelek alkalmazásain dolgoztam: UI-komponenseket fejlesztettem, teszteket írtam, refaktoráltam, és új kollégákat mentoráltam. 2023 óta önállóan fejlesztek egy valós idejű, többjátékos online társasjátékot, a saját kezűleg épített alapokra, AI-asszisztenciával.',
+    'Full-stack fejlesztő vagyok, nagyvállalati tapasztalattal és AI-támogatott fejlesztési szemlélettel. Fő technológiáim a React, a TypeScript, a Node.js és az Express. Az EPAM Systemsnél két évig nemzetközi ügyfelek alkalmazásain dolgoztam: UI-komponenseket fejlesztettem, teszteket írtam, refaktoráltam, és új kollégákat mentoráltam. 2023 óta önállóan fejlesztek egy valós idejű, többjátékos online társasjátékot, a saját kezűleg épített alapokra, AI-támogatással.',
   photo: { src: photos.pro, alt: 'Rostás Erika portréja: mosolyog, rózsaszín blézert visel' },
   contact: { ...contact, phoneNote: 'Csak engedéllyel látható' },
   expertise: [
-    'AI-asszisztált fejlesztés (Claude, GitHub Copilot, ChatGPT)',
+    'AI-támogatott fejlesztés (Claude, GitHub Copilot, ChatGPT)',
     'Frontend: React, TypeScript, JavaScript, MobX, Redux, HTML, CSS, Tailwind CSS, Vite',
     'Backend: Node.js, Express, REST API, WebSocket, DynamoDB, Rust (Axum)',
     'Tesztelés és kódminőség: Jest, Vitest, Testing Library, Playwright, GitHub Actions',
@@ -58,7 +58,7 @@ export const proHu: Cv = {
       highlights: [
         'Funkciók: valós idejű lobby és játékszobák WebSocketen, angol és magyar nyelvű narrált éjszakai fázis, peer-to-peer hangchat és tárolt játékadatok.',
         '2023–2024, saját kezűleg: React és MobX a kliensen, Node.js és Express WebSocket-kapcsolattal a szerveren.',
-        '2025 óta AI-asszisztenciával (előbb GitHub Copilottal, majd Claude-dal): TypeScriptre állítottam a kódot, bekötöttem a DynamoDB-t, Rustban (Axum, Tokio) újraírtam a backendet, és WebRTC hangchatet készítettem.',
+        '2025 óta AI-támogatással (előbb GitHub Copilottal, majd Claude-dal): TypeScriptre állítottam a kódot, bekötöttem a DynamoDB-t, Rustban (Axum, Tokio) újraírtam a backendet, és WebRTC hangchatet készítettem.',
         'Minőség: unit tesztek Vitesttel és Testing Libraryvel, többjátékos end-to-end tesztek Playwrighttal, Storybook, CI/CD GitHub Actionsszel; több mint 2400 commit.',
         'Technológiák: React, TypeScript, MobX, Tailwind CSS, Node.js, Express, WebSocket, Rust, DynamoDB, WebRTC.',
       ],
@@ -79,7 +79,7 @@ export const proHu: Cv = {
     { label: 'Tesztírás (Jest, Vitest)', value: 40 },
   ],
   skillGroups: [
-    { label: 'AI-asszisztált fejlesztés', items: ['Claude', 'GitHub Copilot', 'ChatGPT'] },
+    { label: 'AI-támogatott fejlesztés', items: ['Claude', 'GitHub Copilot', 'ChatGPT'] },
     { label: 'Frontend', items: ['React', 'TypeScript', 'JavaScript', 'MobX', 'Redux', 'HTML', 'CSS', 'Tailwind CSS', 'Vite'] },
     { label: 'Backend', items: ['Node.js', 'Express', 'REST API', 'WebSocket', 'DynamoDB', 'Rust (Axum)'] },
     { label: 'Tesztelés és kódminőség', items: ['Jest', 'Vitest', 'Testing Library', 'Playwright', 'GitHub Actions'] },
