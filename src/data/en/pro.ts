@@ -86,5 +86,5 @@ export const proEn: Cv = {
     { label: 'Other', items: ['Git', 'Scrum', 'Code review', 'Pair programming', 'Mentoring', 'Azure DevOps', 'Jira'] },
   ],
   contactCta: { text: "I'm open to new opportunities – don't be shy, I'm just one e-mail away!", button: 'Contact me', subject: 'Hello Erika' },
-  copyright: 'Erika Rostás. All rights reserved.',
+  copyright: 'R. Rika. All rights reserved.',
 }

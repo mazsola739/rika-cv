@@ -86,5 +86,5 @@ export const proHu: Cv = {
     { label: 'Egyéb', items: ['Git', 'Scrum', 'Code review', 'Pair programming', 'Mentorálás', 'Azure DevOps', 'Jira'] },
   ],
   contactCta: { text: 'Nyitott vagyok új lehetőségekre – írj bátran, csak egy e-mailnyire vagyok!', button: 'Írj nekem', subject: 'Üdv, Erika!' },
-  copyright: 'Rostás Erika. Minden jog fenntartva.',
+  copyright: 'R. Rika. Minden jog fenntartva.',
 }
