@@ -79,7 +79,7 @@ export const ui = {
     modeSwitch: 'Fun version of the CV',
     toPro: 'Switch to the professional CV',
     toFun: 'Switch to the fun CV',
-    funHint: 'Psst… there’s a fun version too 🦄',
+    funHint: 'There’s a more colourful side of me too 🦄',
 
     contact: 'Contact',
     phone: 'Phone',
@@ -132,7 +132,7 @@ export const ui = {
     modeSwitch: 'Az önéletrajz vicces változata',
     toPro: 'Váltás a szakmai önéletrajzra',
     toFun: 'Váltás a vicces önéletrajzra',
-    funHint: 'Pszt… van vicces változat is 🦄',
+    funHint: 'Van egy színesebb énem is 🦄',
 
     contact: 'Kapcsolat',
     phone: 'Telefon',
