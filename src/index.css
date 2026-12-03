@@ -72,33 +72,33 @@
 
   --c-page: #ffffff;
   --c-ink: #121212;
-  --c-band-top: #efefef;
-  --c-band-bottom: #efefef;
+  --c-band-top: #ebebeb;
+  --c-band-bottom: #ebebeb;
 
-  /* decorative shapes: the big ones black, the small bars and thin lines in shades of grey; the bottom-left ones a little
-     lighter, in step with the page ombre fading to grey towards the footer */
+  /* decorative shapes: the big ones one deep graphite (the same as the section titles), the small bars and thin lines
+     in neutral greys */
   --c-shape: #151515;
   --c-shape-soft: #5c5c5c;
   --c-line: #7d7d7d;
   --c-line-photo-top: #3a3a3a;
   --c-line-photo-bottom: #a3a3a3;
-  --c-shape-bl: #4d4d4d;
-  --c-shape-bl-soft: #b0b0b0;
-  --c-line-bl: #6e6e6e;
+  --c-shape-bl: #1c1c1c;
+  --c-shape-bl-soft: #9a9a9a;
+  --c-line-bl: #5c5c5c;
 
-  /* skill rings (in the footer: the grey of the bottom of the page ombre, a shade darker than its pills) */
-  --c-ring: #4d4d4d;
-  --c-ring-track: #c8d2db;
+  /* skill rings: graphite on a neutral light grey track */
+  --c-ring: #1c1c1c;
+  --c-ring-track: #d6d6d6;
 
-  /* page ombre (see [data-ombre]): black at the top, fading to mid grey towards the footer (white text stays > 6:1) */
-  --ombre-0: #121212;
-  --ombre-1: #1f1f1f;
-  --ombre-2: #2c2c2c;
-  --ombre-3: #393939;
-  --ombre-4: #464646;
-  --ombre-5: #535353;
-  --ombre-6: #606060;
-  --ombre-7: #606060;
+  /* page ombre (see [data-ombre]): one graphite for every band, so all section titles match */
+  --ombre-0: #1c1c1c;
+  --ombre-1: #1c1c1c;
+  --ombre-2: #1c1c1c;
+  --ombre-3: #1c1c1c;
+  --ombre-4: #1c1c1c;
+  --ombre-5: #1c1c1c;
+  --ombre-6: #1c1c1c;
+  --ombre-7: #1c1c1c;
 
   /* half the height of a section title pill (Section.tsx): the header and footer bands end / start at its midline */
   --title-half: 1.375rem;
