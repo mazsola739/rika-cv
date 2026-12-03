@@ -56,8 +56,8 @@ export const funEn: Cv = {
       intro: "I started on a construction company's mobile app: other people built houses, I built buttons – in headphones instead of a hard hat.",
       highlights: [
         'I got the classic junior wood-chopping: I tidied up the CSS and renamed whatever was misnamed – so the seniors could walk in a clean forest.',
-        "I wrote tests, so that 'works on my machine' would work on other machines too.",
-        'I showed the newcomers where the coffee was and where the docs were – the order is no accident.',
+        "I wrote tests, because I don't blindly trust even my own code.",
+        'When a new colleague joined, I was the one who showed them where the coffee was and where the docs were – in that order.',
       ],
     },
   ],
@@ -121,7 +121,7 @@ export const funEn: Cv = {
     photo: catsPhoto,
     alt: 'Four cats curled up together on a turquoise blanket: a grey one, two white ones and a black one',
     caption:
-      'Natasa, Luna, Kira and Sura (top to bottom), my code review board: they usually sleep on pull requests. To merge, all tests must be green and no cat may be sitting on Enter.',
+      'Natasa, Luna, Kira and Sura (top to bottom) are my code review board: they usually fall asleep over my pull requests. A merge is only allowed when every test is green and none of them is lying on Enter.',
   },
   contactCta: {
     text: 'Drop me a line – I reply faster than the build finishes.',

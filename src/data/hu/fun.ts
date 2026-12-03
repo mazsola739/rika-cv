@@ -56,8 +56,8 @@ export const funHu: Cv = {
       intro: 'Egy építőipari cég mobilappján kezdtem: mások házakat építettek, én gombokat – sisak helyett fejhallgatóban.',
       highlights: [
         'Megkaptam a klasszikus junior favágást: rendbe raktam a CSS-t, és átneveztem, ami félre volt nevezve – hogy a seniorok tiszta erdőben sétálhassanak.',
-        'Teszteket írtam, hogy a „nálam működik” ne csak nálam működjön.',
-        'Az újaknak megmutattam, hol a kávé és hol a dokumentáció – a sorrend nem véletlen.',
+        'Teszteket írtam, mert a saját kódomban sem bízom vakon.',
+        'Amikor új kolléga érkezett, én mutattam meg neki, hol a kávé és hol a dokumentáció – ebben a sorrendben.',
       ],
     },
   ],
@@ -121,7 +121,7 @@ export const funHu: Cv = {
     photo: catsPhoto,
     alt: 'Négy macska összegömbölyödve egy türkiz takarón: egy szürke, két fehér és egy fekete',
     caption:
-      'Natasa, Luna, Kira és Sura (fentről lefelé), a code review bizottságom: a pull requestekre általában ráalszanak. A merge feltétele: minden teszt zöld, és egyikük sem ül az Enteren.',
+      'Natasa, Luna, Kira és Sura (fentről lefelé) a code review bizottságom: a pull requestjeim fölött általában elalszanak. Mergelni csak akkor lehet, ha minden teszt zöld, és egyikük sem fekszik az Enteren.',
   },
   contactCta: {
     text: 'Írj bátran – gyorsabban válaszolok, mint ahogy lefut a build.',

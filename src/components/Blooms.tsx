@@ -92,7 +92,7 @@ export function Planted({ name, x, y, s, r = 0 }: { name: StickerName; x: number
  */
 export function TitleBlooms() {
   const svg =
-    'bloom-contour pointer-events-none absolute top-1/2 hidden h-[1.5em] -translate-y-1/2 overflow-visible fun:block sm:h-[1.9em]'
+    'bloom-contour pointer-events-none absolute top-1/2 hidden h-[1.7rem] -translate-y-1/2 overflow-visible fun:block sm:h-[2.1rem]'
   return (
     <>
       <svg aria-hidden viewBox="0 0 56 32" className={`${svg} left-1.5 sm:left-3`}>
