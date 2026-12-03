@@ -19,6 +19,7 @@ export const funEn: Cv = {
     phone: '+36 555 CALL-ME-NOW',
     emailLabel: 'Send me a message',
     location: 'Wherever the Wi-Fi is good',
+    locationNote: 'Office, hybrid or remote – as long as there’s coffee',
     linkedinLabel: 'My professional alter ego',
   },
   expertise: [

@@ -31,5 +31,5 @@ export const contactBase = {
 } satisfies Omit<Contact, 'location'>
 
 /** Job metadata is the same in the pro and fun version of a language – only the storytelling differs. */
-export type JobMeta = Pick<Job, 'company' | 'location' | 'period' | 'role'>
+export type JobMeta = Pick<Job, 'company' | 'location' | 'period' | 'exactPeriod' | 'role'>
 export type JobKey = 'epamProject' | 'epamJunior' | 'bank' | 'exchange'

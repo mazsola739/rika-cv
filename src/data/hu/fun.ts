@@ -19,6 +19,7 @@ export const funHu: Cv = {
     phone: '+36 555 HÍVJ-FEL-MOST',
     emailLabel: 'Kattints, és írj!',
     location: 'Ahol jó a Wi-Fi',
+    locationNote: 'Iroda, hibrid vagy remote – csak legyen kávé',
     linkedinLabel: 'Szakmai alteregóm',
   },
   expertise: [

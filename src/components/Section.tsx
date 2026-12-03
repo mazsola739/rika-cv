@@ -23,7 +23,7 @@ export function Section({ title, children, className = '' }: SectionProps) {
       <h2
         id={id}
         data-ombre
-        className="relative mb-5 flex min-h-11 items-center justify-center rounded-full bg-(--ombre-color) py-1.5 pl-[0.32em] text-center leading-tight text-balance font-heading text-[0.95rem] font-medium tracking-[0.32em] text-page uppercase fun:pl-[0.2em] fun:text-sm fun:font-bold fun:tracking-[0.2em] fun:text-white fun:max-sm:pr-11 fun:max-sm:pl-[calc(2.75rem+0.2em)] text-contour"
+        className="relative mb-5 flex min-h-11 items-center justify-center rounded-full bg-(--ombre-color) py-1.5 text-center leading-tight text-balance font-heading text-[0.95rem] font-semibold text-page uppercase fun:text-sm fun:font-bold fun:text-white fun:max-sm:px-11 text-contour"
       >
         <TitleBlooms />
         {title}

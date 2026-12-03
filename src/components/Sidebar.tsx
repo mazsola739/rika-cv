@@ -20,7 +20,7 @@ function contactRows(contact: Contact, t: UiText): ContactRow[] {
     // No tel: link – the number is masked (pro) or made up (fun).
     { icon: PhoneIcon, label: t.phone, text: contact.phone, note: contact.phoneNote },
     { icon: MailIcon, label: t.email, text: contact.emailLabel ?? contact.email, href: `mailto:${contact.email}` },
-    { icon: HomeIcon, label: t.location, text: contact.location },
+    { icon: HomeIcon, label: t.location, text: contact.location, note: contact.locationNote },
     { icon: LinkedInIcon, label: t.linkedin, text: contact.linkedinLabel ?? contact.linkedin, href: `https://www.${contact.linkedin}` },
     { icon: GitHubIcon, label: 'GitHub', text: contact.github, href: `https://${contact.github}` },
   ]
