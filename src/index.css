@@ -75,30 +75,30 @@
   --c-band-top: #ebebeb;
   --c-band-bottom: #ebebeb;
 
-  /* decorative shapes: the big ones one deep graphite (the same as the section titles), the small bars and thin lines
+  /* decorative shapes: the top one black, the bottom one mid grey, the small bars and thin lines
      in neutral greys */
   --c-shape: #151515;
   --c-shape-soft: #5c5c5c;
   --c-line: #7d7d7d;
   --c-line-photo-top: #3a3a3a;
   --c-line-photo-bottom: #a3a3a3;
-  --c-shape-bl: #1c1c1c;
-  --c-shape-bl-soft: #9a9a9a;
-  --c-line-bl: #5c5c5c;
+  --c-shape-bl: #4d4d4d;
+  --c-shape-bl-soft: #b0b0b0;
+  --c-line-bl: #6e6e6e;
 
-  /* skill rings: graphite on a neutral light grey track */
-  --c-ring: #1c1c1c;
+  /* skill rings: mid grey on a neutral light grey track */
+  --c-ring: #4d4d4d;
   --c-ring-track: #d6d6d6;
 
-  /* page ombre (see [data-ombre]): one graphite for every band, so all section titles match */
-  --ombre-0: #1c1c1c;
-  --ombre-1: #1c1c1c;
-  --ombre-2: #1c1c1c;
-  --ombre-3: #1c1c1c;
-  --ombre-4: #1c1c1c;
-  --ombre-5: #1c1c1c;
-  --ombre-6: #1c1c1c;
-  --ombre-7: #1c1c1c;
+  /* page ombre (see [data-ombre]): one charcoal for every band, so all section titles match (lighter than the black corner shape, which stays the only true black) */
+  --ombre-0: #3a3a3a;
+  --ombre-1: #3a3a3a;
+  --ombre-2: #3a3a3a;
+  --ombre-3: #3a3a3a;
+  --ombre-4: #3a3a3a;
+  --ombre-5: #3a3a3a;
+  --ombre-6: #3a3a3a;
+  --ombre-7: #3a3a3a;
 
   /* half the height of a section title pill (Section.tsx): the header and footer bands end / start at its midline */
   --title-half: 1.375rem;
