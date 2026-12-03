@@ -8,7 +8,7 @@ export const proHu: Cv = {
   summary:
     'Full-stack fejlesztő vagyok, nagyvállalati tapasztalattal és AI-támogatott fejlesztési szemlélettel. Fő technológiáim a React, a TypeScript, a Node.js és az Express. Az EPAM Systemsnél két évig nemzetközi ügyfelek alkalmazásain dolgoztam: UI-komponenseket fejlesztettem, teszteket írtam, refaktoráltam, és új kollégákat mentoráltam. 2023 óta önállóan fejlesztek egy valós idejű, többjátékos online társasjátékot, a saját kezűleg épített alapokra, AI-támogatással.',
   photo: { src: photos.pro, alt: 'Rostás Erika portréja: mosolyog, rózsaszín blézert visel' },
-  contact: { ...contact, phoneNote: 'Csak engedéllyel látható' },
+  contact: { ...contact, phoneNote: 'Csak engedéllyel látható', locationNote: 'Szeged és környéke: iroda, hibrid vagy remote' },
   expertise: [
     'AI-támogatott fejlesztés (Claude, GitHub Copilot, ChatGPT)',
     'Frontend: React, TypeScript, JavaScript, MobX, Redux, HTML, CSS, Tailwind CSS, Vite',
@@ -75,8 +75,8 @@ export const proHu: Cv = {
     { label: 'AI (Claude, Copilot, ChatGPT)', value: 75 },
     { label: 'FE (HTML, JS / TS, CSS)', value: 90 },
     { label: 'BE (Node.js, Express)', value: 50 },
-    { label: 'React (Redux, MobX)', value: 65 },
-    { label: 'Tesztírás (Jest, Vitest)', value: 40 },
+    { label: 'React (Redux, MobX)', value: 80 },
+    { label: 'Tesztírás (Jest, Vitest)', value: 70 },
   ],
   skillGroups: [
     { label: 'AI-támogatott fejlesztés', items: ['Claude', 'GitHub Copilot', 'ChatGPT'] },

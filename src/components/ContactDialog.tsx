@@ -115,7 +115,7 @@ export function ContactDialog({ ref, lang, cta }: ContactDialogProps) {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="flex h-11 cursor-pointer items-center justify-center rounded-full bg-ink px-6 font-heading text-sm font-semibold tracking-[0.2em] text-page uppercase shadow-md transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-wait disabled:opacity-60"
+              className="flex h-11 cursor-pointer items-center justify-center rounded-full bg-ink px-6 font-heading text-sm font-semibold text-page uppercase shadow-md transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-wait disabled:opacity-60"
             >
               {status === 'sending' ? t.sending : t.send}
             </button>

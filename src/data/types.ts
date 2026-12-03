@@ -6,6 +6,8 @@ export interface Contact {
   phone: string
   /** Small note under the phone number (pro version: it is shared on request only). */
   phoneNote?: string
+  /** Small note under the place: where and how she would like to work. */
+  locationNote?: string
   /** Shown instead of the e-mail address (fun version); the link still writes to the real one. */
   emailLabel?: string
   email: string
@@ -22,6 +24,8 @@ export interface Job {
   company: string
   location: string
   period: string
+  /** The period with months, for the plain-text CV only (PlainCv.tsx), e.g. for applicant tracking systems. */
+  exactPeriod?: string
   role: string
   /** Free-text paragraph under the job header. */
   intro?: string

@@ -97,17 +97,40 @@ const settle = (page) =>
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
   })
 
+/**
+ * Turns every [data-pdf-picture] element (the skill rings, Skills.tsx) into a sharp picture of itself, so its words and
+ * numbers are drawn, not text: text readers of the PDF (applicant tracking systems, AI) don't take them as data.
+ */
+async function drawAsPictures(page) {
+  for (const element of await page.$$('[data-pdf-picture]')) {
+    // the other version, stacked behind the shown one (VersionSlot.tsx), is not printed
+    if (!(await element.isVisible())) continue
+    const png = await element.screenshot({ omitBackground: true, animations: 'disabled' })
+    await element.evaluate((node, src) => {
+      const { width, height } = node.getBoundingClientRect()
+      const picture = document.createElement('img')
+      picture.src = src
+      picture.alt = ''
+      picture.style.cssText = `display: block; width: ${width}px; height: ${height}px;`
+      node.replaceWith(picture)
+    }, `data:image/png;base64,${png.toString('base64')}`)
+  }
+  await settle(page)
+}
+
 const print = (page) => page.pdf({ format: 'A4', scale: SCALE, printBackground: true })
 
 const browser = await launch()
 try {
   mkdirSync(OUT, { recursive: true })
   for (const [mode, lang] of VERSIONS) {
-    const page = await browser.newPage({ viewport: { width: LAYOUT_WIDTH, height: 1000 } })
+    // 3x pixels: the pictures of drawAsPictures stay sharp on paper.
+    const page = await browser.newPage({ viewport: { width: LAYOUT_WIDTH, height: 1000 }, deviceScaleFactor: 3 })
     await page.goto(`http://127.0.0.1:${port}/?mode=${mode}&lang=${lang}`, { waitUntil: 'networkidle' })
     // Print layout before measuring, so the fun page rainbow is coloured for the page as it will be printed.
     await page.emulateMedia({ media: 'print', reducedMotion: 'reduce' })
     await settle(page)
+    await drawAsPictures(page)
 
     // First print: how many pages. Then make the page exactly that many pages high, so the footer and the bottom-left
     // shapes sit at the bottom of the last page (data-pdf in index.css) – unless that would add a page.

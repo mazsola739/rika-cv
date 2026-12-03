@@ -17,6 +17,8 @@ const labels = {
     skills: 'Skills',
     projects: 'Projects',
     experience: 'Work Experience',
+    otherExperience: 'Other Work Experience',
+    workMode: 'Work: Szeged area – on-site, hybrid or remote',
     education: 'Education',
     languages: 'Languages',
     phone: 'Phone: available on request',
@@ -27,6 +29,8 @@ const labels = {
     skills: 'Készségek',
     projects: 'Projektek',
     experience: 'Szakmai tapasztalat',
+    otherExperience: 'Egyéb munkatapasztalat',
+    workMode: 'Munkavégzés: Szeged és környéke – iroda, hibrid vagy remote',
     education: 'Tanulmányok',
     languages: 'Nyelvtudás',
     phone: 'Telefon: kérésre',
@@ -54,7 +58,7 @@ const styles = `
 
 /** "Company – role, place, period", as one line that reads well when copied or parsed. */
 function Entry({ job }: { job: Job }) {
-  const meta = [job.location, job.period].filter(Boolean).join(' | ')
+  const meta = [job.location, job.exactPeriod ?? job.period].filter(Boolean).join(' | ')
   return (
     <div className="entry">
       <h3>
@@ -77,8 +81,6 @@ export function PlainCv({ lang }: { lang: Lang }) {
   const cv = cvs.pro[lang]
   const t = labels[lang]
   const linkedin = `https://www.${cv.contact.linkedin}`
-  // Every job, newest first (the page shows development and other work in two sections).
-  const jobs = [...cv.experience, ...(cv.otherExperience ?? [])].sort((a, b) => startYear(b) - startYear(a))
 
   useEffect(() => {
     document.title = `${cv.name} – CV (${ui[lang].languageName})`
@@ -96,6 +98,7 @@ export function PlainCv({ lang }: { lang: Lang }) {
         {t.phone} | <a href={`https://${cv.contact.github}`}>{`https://${cv.contact.github}`}</a> | {t.site}:{' '}
         <a href={siteUrl(lang)}>{siteUrl(lang)}</a>
       </p>
+      <p>{t.workMode}</p>
 
       <h2>{t.summary}</h2>
       <p>{cv.summary}</p>
@@ -118,10 +121,21 @@ export function PlainCv({ lang }: { lang: Lang }) {
         <Entry key={project.company} job={project} />
       ))}
 
+      {/* Development work first, the rest in its own section after it (as on the page), so a reader – or a parser –
+          sees the software jobs before the current cashier one. */}
       <h2>{t.experience}</h2>
-      {jobs.map((job) => (
+      {cv.experience.map((job) => (
         <Entry key={`${job.company}-${job.role}`} job={job} />
       ))}
+
+      {cv.otherExperience && (
+        <>
+          <h2>{t.otherExperience}</h2>
+          {cv.otherExperience.map((job) => (
+            <Entry key={`${job.company}-${job.role}`} job={job} />
+          ))}
+        </>
+      )}
 
       <h2>{t.education}</h2>
       {cv.education.map((item) => (
@@ -136,7 +150,5 @@ export function PlainCv({ lang }: { lang: Lang }) {
     </main>
   )
 }
-
-const startYear = (job: Job) => Number(job.period.match(/\d{4}/)?.[0] ?? 0)
 
 const siteUrl = (lang: Lang) => `${SITE_URL}${lang === 'hu' ? '?lang=hu' : ''}`

@@ -8,7 +8,7 @@ export const proEn: Cv = {
   summary:
     "I'm a full-stack developer with enterprise experience and an AI-assisted approach to software engineering. My core stack is React, TypeScript, Node.js and Express. I spent two years at EPAM Systems on applications for international clients: building UI components, writing tests, refactoring code and mentoring new colleagues. Since 2023 I've been building a real-time multiplayer online board game on my own, on a foundation I wrote by hand, with AI assistance.",
   photo: { src: photos.pro, alt: 'Portrait of Erika Rostás, smiling, in a pink blazer' },
-  contact: { ...contact, phoneNote: 'Available on request' },
+  contact: { ...contact, phoneNote: 'Available on request', locationNote: 'Szeged area: on-site, hybrid or remote' },
   expertise: [
     'AI-assisted development (Claude, GitHub Copilot, ChatGPT)',
     'Front end: React, TypeScript, JavaScript, MobX, Redux, HTML, CSS, Tailwind CSS, Vite',
@@ -75,8 +75,8 @@ export const proEn: Cv = {
     { label: 'AI (Claude, Copilot, ChatGPT)', value: 75 },
     { label: 'FE (HTML, JS / TS, CSS)', value: 90 },
     { label: 'BE (Node.js, Express)', value: 50 },
-    { label: 'React (Redux, MobX)', value: 65 },
-    { label: 'Testing (Jest, Vitest)', value: 40 },
+    { label: 'React (Redux, MobX)', value: 80 },
+    { label: 'Testing (Jest, Vitest)', value: 70 },
   ],
   skillGroups: [
     { label: 'AI-assisted development', items: ['Claude', 'GitHub Copilot', 'ChatGPT'] },

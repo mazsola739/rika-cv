@@ -43,8 +43,12 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
   const titles = useSectionTitles()
   return (
     <Section title={titles.skills}>
-      {/* All rings in one row on every screen, bottom-aligned even when a label wraps to more lines. */}
-      <ul ref={reveal} data-reveal="stagger" className="flex items-end gap-2 sm:gap-3">
+      {/*
+        All rings in one row on every screen, bottom-aligned even when a label wraps to more lines.
+        data-pdf-picture: in the PDFs the rings are a picture, not text (scripts/pdf.mjs) – they are a playful
+        self-rating, so applicant tracking systems and AI readers should not take the percentages as data.
+      */}
+      <ul ref={reveal} data-reveal="stagger" data-pdf-picture className="flex items-end gap-2 sm:gap-3">
         {skills.map((skill) => (
           <SkillRing key={skill.label} {...skill} />
         ))}
