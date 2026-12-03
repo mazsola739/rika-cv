@@ -7,7 +7,7 @@ export const funEn: Cv = {
   title: 'Full-stack unicorn',
   tagline: 'Team player / Perpetual beta / Humble-Hungry-Smart / ENTP',
   summary:
-    'I started on the front end in 2021, then got curious about what lives behind the buttons – now I build that too. I became a programmer because I’d rather not starve, and I’m job hunting because that hasn’t changed. Whether the AI helps me or I help the AI, we haven’t decided yet – either way, we share the keyboard.',
+    'I’ve been coding for so long that I can’t even remember when I started. I began on the front end, then peeked behind the curtain to see what goes on backstage – it sucked me in, I got stuck there, and now I’m full-stack. I became a programmer because I’d rather not starve, and I’m job hunting now because I still don’t want to starve. Whether the AI helps me or I help the AI, we haven’t decided yet – either way, we share the keyboard.',
   photo: {
     src: photos.fun,
     alt: 'Erika lying on her back, hiding her face behind her hands, bright red hair fanned out, with a pixel speech bubble saying “I’m a unicorn”',
@@ -39,7 +39,7 @@ export const funEn: Cv = {
       location: 'Sunny Szeged',
       period: 'One year that felt like three',
       role: 'Coffee-to-Code Converter',
-      intro: "I worked on a bank's internal app. I used to count the bank's money; here I only counted its buttons.",
+      intro: "I worked on a bank's internal app. I used to count the bank's money; here I counted its bugs.",
       highlights: [
         "I built components, from simple to 'who wrote this?' – which turned out to be me.",
         "I learned the biggest lie in programming: 'it's just a tiny change'.",
@@ -55,7 +55,7 @@ export const funEn: Cv = {
       role: 'Junior Lumberjack',
       intro: "I started on a construction company's mobile app: other people built houses, I built buttons – in headphones instead of a hard hat.",
       highlights: [
-        'They brought the logs, I chopped them: button after button, while the seniors made the big calls.',
+        'I got the classic junior wood-chopping: I tidied up the CSS and renamed whatever was misnamed – so the seniors could walk in a clean forest.',
         "I wrote tests, so that 'works on my machine' would work on other machines too.",
         'I showed the newcomers where the coffee was and where the docs were – the order is no accident.',
       ],

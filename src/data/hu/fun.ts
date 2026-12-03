@@ -7,7 +7,7 @@ export const funHu: Cv = {
   title: 'Full-stack unikornis',
   tagline: 'Csapatjátékos / Örök béta / Szerény-Elszánt-Okos / ENTP',
   summary:
-    '2021-ben front-endesként kezdtem, aztán kíváncsi lettem, mi lakik a gombok mögött – azóta azt is én építem. Azért lettem programozó, mert nem szeretnék éhen halni, és azért keresek munkát, mert ez azóta sem változott. Hogy az AI segít nekem, vagy én neki, azt még nem döntöttük el – a billentyűzet mindenesetre közös.',
+    'Olyan régóta programozok, hogy már arra sem emlékszem, mikor kezdtem. Front-endesként indultam, aztán bekukkantottam a függöny mögé, mi zajlik a háttérben – beszippantott, ott ragadtam, és most már full-stack vagyok. Azért lettem programozó, mert nem szeretnék éhen halni, és azért keresek most is munkát, mert továbbra sem szeretnék éhen halni. Hogy az AI segít nekem, vagy én neki, azt még nem döntöttük el – a billentyűzet mindenesetre közös.',
   photo: {
     src: photos.fun,
     alt: 'Erika a hátán fekszik, az arcát a kezei mögé rejti, élénkpiros haja szétterül, mellette pixeles szövegbuborék: „I’m a unicorn”',
@@ -39,7 +39,7 @@ export const funHu: Cv = {
       location: 'Napfényes Szeged',
       period: 'Egy év, ami háromnak tűnt',
       role: 'Kávé-kód átalakító',
-      intro: 'Egy bank belső appján dolgoztam. Korábban a bank pénzét számoltam, itt már csak a gombjait.',
+      intro: 'Egy bank belső appján dolgoztam. Korábban a bank pénzét számoltam, itt már a hibáit.',
       highlights: [
         'Komponenseket gyártottam, az egyszerűtől a „ki írta ezt?”-ig – aztán kiderült, hogy én.',
         'Megtanultam, hogy a programozók legnagyobb hazugsága: „ez csak egy kis módosítás”.',
@@ -55,7 +55,7 @@ export const funHu: Cv = {
       role: 'Junior favágó',
       intro: 'Egy építőipari cég mobilappján kezdtem: mások házakat építettek, én gombokat – sisak helyett fejhallgatóban.',
       highlights: [
-        'Kaptam a fát, vágtam a fát: gombot gomb után, amíg a seniorok a nagy döntéseket hozták.',
+        'Megkaptam a klasszikus junior favágást: rendbe raktam a CSS-t, és átneveztem, ami félre volt nevezve – hogy a seniorok tiszta erdőben sétálhassanak.',
         'Teszteket írtam, hogy a „nálam működik” ne csak nálam működjön.',
         'Az újaknak megmutattam, hol a kávé és hol a dokumentáció – a sorrend nem véletlen.',
       ],
