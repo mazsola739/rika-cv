@@ -108,7 +108,7 @@ export const ui = {
       sending: 'Sending…',
       sent: "Thank you! Your message is on its way, I'll write back soon.",
       error: "Sorry, the message couldn't be sent. Please try again a bit later.",
-      privacy: 'Your message reaches my inbox through Web3Forms. I only use your name and e-mail address to write back to you.',
+      privacy: 'Your message reaches me through Web3Forms. I only use your name and e-mail address to reply.',
       close: 'Close',
     },
     funSections: {
@@ -161,9 +161,9 @@ export const ui = {
       message: 'Üzenet',
       send: 'Üzenet küldése',
       sending: 'Küldés…',
-      sent: 'Köszönöm! Az üzeneted úton van, hamarosan válaszolok.',
+      sent: 'Köszönöm! Úton van az üzeneted, hamarosan válaszolok.',
       error: 'Sajnos nem sikerült elküldeni az üzenetet. Kérlek, próbáld újra egy kicsit később.',
-      privacy: 'Az üzeneted a Web3Forms-on keresztül érkezik a postafiókomba. A nevedet és az e-mail-címedet csak arra használom, hogy válaszoljak.',
+      privacy: 'Az üzeneted a Web3Formson át érkezik hozzám. A nevedet és az e-mail-címedet csak a válaszhoz használom.',
       close: 'Bezárás',
     },
     funSections: {
