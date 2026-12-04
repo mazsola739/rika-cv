@@ -51,6 +51,9 @@ export interface UiText extends SectionTitles {
 
   /** The contact window ("Contact me" opens it on the page; in the PDF the button stays an e-mail link). */
   form: {
+    /** The window's title and the line under it. */
+    title: string
+    intro: string
     name: string
     email: string
     message: string
@@ -96,6 +99,8 @@ export const ui = {
     education: 'Education',
     skills: 'Skills',
     form: {
+      title: 'Drop me a line',
+      intro: "A question, an idea or just a hello – my inbox isn't picky.",
       name: 'Name',
       email: 'E-mail',
       message: 'Message',
@@ -149,6 +154,8 @@ export const ui = {
     education: 'Tanulmányok',
     skills: 'Készségek',
     form: {
+      title: 'Írj nekem',
+      intro: 'Kérdés, ötlet vagy csak egy szia – a postaládám nem válogatós.',
       name: 'Név',
       email: 'E-mail',
       message: 'Üzenet',
