@@ -6,9 +6,9 @@ export const proHu: Cv = {
   name: 'Rostás Erika',
   title: 'Full-stack fejlesztő | AI-támogatott szoftverfejlesztés',
   summary:
-    'Full-stack fejlesztő vagyok, nagyvállalati tapasztalattal és AI-támogatott fejlesztési szemlélettel. Fő technológiáim a React, a TypeScript, a Node.js és az Express. Az EPAM Systemsnél két évig nemzetközi ügyfelek alkalmazásain dolgoztam: UI-komponenseket fejlesztettem, teszteket írtam, refaktoráltam, és új kollégákat mentoráltam. 2023 óta önállóan fejlesztek egy valós idejű, többjátékos online társasjátékot, a saját kezűleg épített alapokra, AI-támogatással.',
+    'Full-stack fejlesztő vagyok, nagyvállalati tapasztalattal és AI-támogatott fejlesztési szemlélettel. Fő technológiáim a React, a TypeScript, a Node.js és az Express. Az EPAM Systemsnél több mint két évig nemzetközi ügyfelek alkalmazásain dolgoztam: UI-komponenseket fejlesztettem, teszteket írtam, refaktoráltam, és új kollégákat mentoráltam. 2023 óta egyedül fejlesztek egy valós idejű, többjátékos online társasjátékot: az alapokat kézzel írtam, ma AI-támogatással fejlesztem tovább.',
   photo: { src: photos.pro, alt: 'Rostás Erika portréja: mosolyog, rózsaszín blézert visel' },
-  contact: { ...contact, phoneNote: 'Csak engedéllyel látható', locationNote: 'Szeged és környéke: iroda, hibrid vagy remote' },
+  contact: { ...contact, phoneNote: 'Kérésre megadom', locationNote: 'Szeged és környéke: iroda, hibrid vagy remote' },
   expertise: [
     'AI-támogatott fejlesztés (Claude, GitHub Copilot, ChatGPT)',
     'Frontend: React, TypeScript, JavaScript, MobX, Redux, HTML, CSS, Tailwind CSS, Vite',

@@ -95,7 +95,7 @@ export const funEn: Cv = {
       period: 'To be continued',
       role: 'CEO, intern and cleaner in one',
       intro:
-        "Since 2023 I've been building an online version of a secret identity bluffing board game, where nobody can trust anybody – not even me my own code.",
+        "Since 2023 I've been building an online version of a secret identity bluffing board game, where nobody can trust anybody – I don't even trust my own code.",
       highlights: [
         'I laid the foundations by hand; these days AI helps out too – I argue with it as well.',
         "There's voice chat too, so the accusations don't have to be typed.",
