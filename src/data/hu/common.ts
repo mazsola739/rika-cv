@@ -14,5 +14,5 @@ export const jobs = {
   exchange: { company: 'Interchange FX', location: '', period: '2024 – jelenleg', role: 'Valutapénztáros' },
   epamProject: { company: 'EPAM Systems', location: 'Szeged', period: '2023', exactPeriod: '2023 – 2023. december', role: 'Software Engineer' },
   epamJunior: { company: 'EPAM Systems', location: 'Szeged', period: '2021 – 2023', exactPeriod: '2021. szeptember – 2023', role: 'Junior Software Engineer' },
-  bank: { company: 'MBH Bank', location: '', period: '2016 – 2021', role: 'Főpénztáros' },
+  bank: { company: 'MKB Bank (ma MBH Bank)', location: '', period: '2016 – 2021', role: 'Főpénztáros' },
 } satisfies Record<JobKey, JobMeta>
