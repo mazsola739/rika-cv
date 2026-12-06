@@ -551,3 +551,11 @@
     margin: 0;
   }
 }
+
+/* Pictures: no long-press "Save image" menu on phones, no dragging them out, no selecting them
+   (see src/protectImages.ts for the right click). */
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
