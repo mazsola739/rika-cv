@@ -18,6 +18,8 @@ export interface Contact {
   linkedinLabel?: string
   /** Display form, e.g. `github.com/someone` */
   github: string
+  /** Display form, e.g. `gitlab.com/someone` */
+  gitlab: string
 }
 
 export interface Job {
