@@ -90,7 +90,7 @@ export const ui = {
     location: 'Location',
     linkedin: 'LinkedIn',
     expertise: 'Expertise',
-    languages: 'Language',
+    languages: 'Languages',
     experience: 'Development Work',
     otherExperience: 'Other Work Experience',
     projectDescription: 'Project Description:',

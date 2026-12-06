@@ -6,7 +6,7 @@ export const proEn: Cv = {
   name: 'Erika Rostás',
   title: 'Full-stack Developer | AI-Assisted Software Engineering',
   summary:
-    "I'm a full-stack developer with enterprise experience and an AI-assisted approach to software engineering. My core stack is React, TypeScript, Node.js and Express. I spent two years at EPAM Systems on applications for international clients: building UI components, writing tests, refactoring code and mentoring new colleagues. Since 2023 I've been building a real-time multiplayer online board game on my own, on a foundation I wrote by hand, with AI assistance.",
+    "I'm a full-stack developer with enterprise experience and an AI-assisted approach to software engineering. My core stack is React, TypeScript, Node.js and Express. I spent more than two years at EPAM Systems on applications for international clients: building UI components, writing tests, refactoring code and mentoring new colleagues. Since 2023 I've been building a real-time multiplayer online board game on my own: I wrote the foundation by hand, and today I develop it further with AI assistance.",
   photo: { src: photos.pro, alt: 'Portrait of Erika Rostás, smiling, in a pink blazer' },
   contact: { ...contact, phoneNote: 'Available on request', locationNote: 'Szeged area: on-site, hybrid or remote' },
   expertise: [

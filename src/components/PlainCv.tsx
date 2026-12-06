@@ -95,7 +95,8 @@ export function PlainCv({ lang }: { lang: Lang }) {
         {cv.contact.location} | <a href={`mailto:${cv.contact.email}`}>{cv.contact.email}</a> | <a href={linkedin}>{linkedin}</a>
       </p>
       <p>
-        {t.phone} | <a href={`https://${cv.contact.github}`}>{`https://${cv.contact.github}`}</a> | {t.site}:{' '}
+        {t.phone} | <a href={`https://${cv.contact.github}`}>{`https://${cv.contact.github}`}</a> |{' '}
+        <a href={`https://${cv.contact.gitlab}`}>{`https://${cv.contact.gitlab}`}</a> | {t.site}:{' '}
         <a href={siteUrl(lang)}>{siteUrl(lang)}</a>
       </p>
       <p>{t.workMode}</p>
