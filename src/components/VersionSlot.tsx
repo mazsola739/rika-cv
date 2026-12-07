@@ -14,9 +14,9 @@ interface VersionSlotProps {
   className?: string
   reveal?: RevealKind
   /**
-   * `false`: don't stack the two versions – the hidden one takes no room. For blocks whose versions differ a lot in
-   * length (experience, projects, education), where the shorter one would leave a big empty gap.
-   * The two languages are always stacked.
+   * `false`: don't stack the copies – only the shown one takes room. For blocks whose versions or languages differ a lot
+   * in length (experience, projects, education), where the shorter one would leave a big empty gap (e.g. the English
+   * work experience under the longer Hungarian one).
    */
   stacked?: boolean
 }
@@ -34,7 +34,7 @@ export function VersionSlot({ mode, lang, children, className = '', reveal: reve
       {VERSIONS.flatMap((version) =>
         LANGS.map((copyLang) => {
           const isActive = version === mode && copyLang === lang
-          const hidden = isActive ? '' : version !== mode && !stacked ? 'hidden' : 'invisible'
+          const hidden = isActive ? '' : stacked ? 'invisible' : 'hidden'
           return (
             <LangContext key={`${version}-${copyLang}`} value={copyLang}>
               <VersionContext value={version}>

@@ -2,9 +2,9 @@ import { useLayoutEffect, type RefObject } from 'react'
 
 /**
  * Number of colour stops of the page ombre, evenly spread from the topmost coloured element to the lowest one: `--ombre-0` …
- * `--ombre-7` in index.css – a rainbow in the fun version, black to dark grey in the pro one.
+ * `--ombre-8` in index.css – a rainbow in the fun version, black to dark grey in the pro one.
  */
-const STOPS = 8
+const STOPS = 9
 
 /**
  * Page ombre: every `[data-ombre]` element inside `page` gets the colour of its height on the page, so everything on

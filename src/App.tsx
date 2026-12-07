@@ -55,7 +55,7 @@ export default function App() {
           Desktop: two columns like the printed CV, the footer across both.
           Every block is a VersionSlot (all versions and languages stacked, the tallest one sets the size), so the shapes
           and bands stay in place when switching version or language – except experience, projects and education, whose
-          pro and fun versions differ too much in length (only their languages are stacked).
+          versions and languages differ too much in length (only the shown copy takes room).
         */}
         <main
           ref={page}

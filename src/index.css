@@ -53,8 +53,8 @@
 
 /*
  * Page ombre: title pills, contact icons, bullets and the contact button take the colour of their height on the
- * page – one colour per horizontal band, from the top colour stop (--ombre-0) to the bottom one (--ombre-7).
- * Fun version: a rainbow from crimson through orange, yellow, green, turquoise and blue to violet; pro version:
+ * page – one colour per horizontal band, from the top colour stop (--ombre-0) to the bottom one (--ombre-8).
+ * Fun version: a soft rainbow from rose red through orange, lemon, green, turquoise and blue to violet; pro version:
  * a gentle fade from black to dark grey. usePageOmbre (src/hooks/pageOmbre.ts) picks the two neighbouring stops
  * (--ombre-from, --ombre-to) and how far between them the element sits (--ombre-mix).
  */
@@ -99,6 +99,7 @@
   --ombre-5: #3a3a3a;
   --ombre-6: #3a3a3a;
   --ombre-7: #3a3a3a;
+  --ombre-8: #3a3a3a;
 
   /* half the height of a section title pill (Section.tsx): the header and footer bands end / start at its midline */
   --title-half: 1.375rem;
@@ -127,15 +128,20 @@
   --c-ring: var(--uni-plum);
   --c-ring-track: var(--uni-lilac);
 
-  /* page ombre: the rainbow – violet twice, so the last stretch (the footer) is plain violet */
-  --ombre-0: var(--uni-crimson);
-  --ombre-1: var(--uni-tangerine);
-  --ombre-2: var(--uni-sun);
-  --ombre-3: var(--uni-emerald);
-  --ombre-4: var(--uni-aqua);
-  --ombre-5: var(--uni-sky);
-  --ombre-6: var(--uni-violet);
-  --ombre-7: var(--uni-violet);
+  /*
+   * page ombre: a soft rainbow – rose red, orange and lemon at the top (lemon twice, so it gets a stretch of its own
+   * instead of falling between two titles), the bright green, turquoise and sky blue in the middle, then periwinkle
+   * into a gentle violet at the bottom (no dark crimson start, no sudden violet end)
+   */
+  --ombre-0: #e65d70;
+  --ombre-1: #ff9e4f;
+  --ombre-2: #f6d32d;
+  --ombre-3: #f6d32d;
+  --ombre-4: var(--uni-emerald);
+  --ombre-5: var(--uni-aqua);
+  --ombre-6: var(--uni-sky);
+  --ombre-7: #7d86f0;
+  --ombre-8: #9d6ae8;
 
   --ff-display: 'Short Stack', 'Comic Relief', 'Comic Sans MS', cursive;
   --ff-heading: 'Short Stack', 'Comic Relief', 'Comic Sans MS', cursive;
