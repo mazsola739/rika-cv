@@ -12,7 +12,7 @@ export const projects = {
 
 export const jobs = {
   exchange: { company: 'Interchange FX', location: '', period: '2024 - Present', role: 'Currency Exchange Cashier' },
-  epamProject: { company: 'EPAM Systems', location: 'Szeged, Hungary', period: '2023', exactPeriod: '2023 - December 2023', role: 'Software Engineer' },
-  epamJunior: { company: 'EPAM Systems', location: 'Szeged, Hungary', period: '2021 - 2023', exactPeriod: 'September 2021 - 2023', role: 'Junior Software Engineer' },
+  epamProject: { company: 'EPAM Systems', location: 'Szeged, Hungary', period: '2023', exactPeriod: 'January 2023 - December 2023', role: 'Software Engineer' },
+  epamJunior: { company: 'EPAM Systems', location: 'Szeged, Hungary', period: '2021 - 2022', exactPeriod: 'September 2021 - December 2022', role: 'Junior Software Engineer' },
   bank: { company: 'MKB Bank (now MBH Bank)', location: '', period: '2016 - 2021', role: 'Head Cashier' },
 } satisfies Record<JobKey, JobMeta>
