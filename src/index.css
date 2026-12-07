@@ -45,7 +45,7 @@
   --uni-lilac: #e7cdff; /* skill ring track */
   /* the section title colours of the PDF – the middle of the page rainbow */
   --uni-tangerine: #ffa500;
-  --uni-sun: #ffff00;
+  --uni-sun: #ffd21f; /* a warm golden yellow instead of the PDF's pure #ffff00, easier on the eyes */
   --uni-emerald: #0ce621;
   --uni-aqua: #00cdd0;
   --uni-sky: #0d9de6;
