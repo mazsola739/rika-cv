@@ -125,7 +125,10 @@ const countPages = (pdf) => pdf.toString('latin1').match(/\/Type\s*\/Page(?![a-z
 const settle = (page) =>
   page.evaluate(async () => {
     await document.fonts.ready
-    await Promise.all([...document.images].map((image) => image.decode().catch(() => {})))
+    // only the images on the page: a lazy one in a hidden copy (display: none, VersionSlot.tsx) never loads, and
+    // waiting for it would never end
+    const shown = [...document.images].filter((image) => image.getClientRects().length)
+    await Promise.all(shown.map((image) => image.decode().catch(() => {})))
     window.dispatchEvent(new Event('resize'))
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
   })

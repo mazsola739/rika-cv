@@ -20,6 +20,7 @@ export const funHu: Cv = {
     emailLabel: 'Kattints, és írj!',
     location: 'Ahol jó a Wi-Fi',
     locationNote: 'Iroda, hibrid vagy remote – csak legyen kávé',
+    portfolioLabel: 'Itt dicsekszem',
     linkedinLabel: 'Szakmai alteregóm',
   },
   expertise: [
@@ -108,6 +109,10 @@ export const funHu: Cv = {
     {
       story:
         'A gimiben a matek, a fizika és a számtek volt a kedvenc trióm – a teljes kocka kezdőcsomag. Akkor még a radír volt a Ctrl+Z.',
+    },
+    {
+      story:
+        'Aztán jött az EPAM-os edzőtábor: junior front-end program, React és Node.js – itt már volt igazi Ctrl+Z, és bőven használtam is.',
     },
   ],
   skills: [

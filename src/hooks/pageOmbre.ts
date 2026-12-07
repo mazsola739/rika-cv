@@ -1,10 +1,10 @@
 import { useLayoutEffect, type RefObject } from 'react'
 
 /**
- * Number of colour stops of the page ombre, evenly spread over the page height, top to bottom: `--ombre-0` …
- * `--ombre-7` in index.css – a rainbow in the fun version, black to dark grey in the pro one.
+ * Number of colour stops of the page ombre, evenly spread from the topmost coloured element to the lowest one: `--ombre-0` …
+ * `--ombre-8` in index.css – a rainbow in the fun version, black to dark grey in the pro one.
  */
-const STOPS = 8
+const STOPS = 9
 
 /**
  * Page ombre: every `[data-ombre]` element inside `page` gets the colour of its height on the page, so everything on
@@ -19,12 +19,21 @@ export function usePageOmbre(page: RefObject<HTMLElement | null>, key: string) {
     if (!root) return
 
     const measure = () => {
-      const { top, height } = root.getBoundingClientRect()
-      if (!height) return
-      for (const element of root.querySelectorAll<HTMLElement>('[data-ombre]')) {
-        const box = element.getBoundingClientRect()
-        if (!box.height) continue // the hidden copy of an unstacked block (display: none)
-        const position = Math.min(1, Math.max(0, (box.top + box.height / 2 - top) / height))
+      // PDF (scripts/pdf.mjs): data-pdf pushes the footer to the bottom of the last page. Keep the colours measured
+      // before that, as on the screen – over the empty stretch the rainbow would jump straight to violet.
+      if ('pdf' in document.documentElement.dataset) return
+      // The middle of every coloured element; the hidden copy of an unstacked block (display: none) has no height.
+      const centres = [...root.querySelectorAll<HTMLElement>('[data-ombre]')]
+        .map((element) => ({ element, box: element.getBoundingClientRect() }))
+        .filter(({ box }) => box.height)
+        .map(({ element, box }) => ({ element, centre: box.top + box.height / 2 }))
+      if (!centres.length) return
+      // The rainbow runs from the topmost coloured element to the lowest one, not over the whole page: the header has
+      // no coloured elements, so over the whole page its first colours (red, orange) would never be seen.
+      const first = Math.min(...centres.map(({ centre }) => centre))
+      const span = Math.max(...centres.map(({ centre }) => centre)) - first
+      for (const { element, centre } of centres) {
+        const position = span ? Math.min(1, Math.max(0, (centre - first) / span)) : 0
         const scaled = position * (STOPS - 1)
         const index = Math.min(STOPS - 2, Math.floor(scaled))
         element.style.setProperty('--ombre-from', `var(--ombre-${index})`)

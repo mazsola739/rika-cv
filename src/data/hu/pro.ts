@@ -66,6 +66,9 @@ export const proHu: Cv = {
     },
   ],
   education: [
+    { school: 'Node.js Mentoring Program', field: 'EPAM Systems', period: '2023' },
+    { school: 'React Fundamentals', field: 'EPAM Systems', period: '2021' },
+    { school: 'Junior Front-End Online Program', field: 'EPAM Systems', period: '2020 – 2021' },
     {
       school: 'Bethlen Gábor Református Gimnázium',
       field: 'Matematika, fizika és informatika',

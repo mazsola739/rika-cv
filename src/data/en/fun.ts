@@ -20,6 +20,7 @@ export const funEn: Cv = {
     emailLabel: 'Send me a message',
     location: 'Wherever the Wi-Fi is good',
     locationNote: 'Office, hybrid or remote – as long as there’s coffee',
+    portfolioLabel: 'Where I show off',
     linkedinLabel: 'My professional alter ego',
   },
   expertise: [
@@ -108,6 +109,10 @@ export const funEn: Cv = {
     {
       story:
         'I spent my high school years with mathematics, physics and computer science – the full nerd starter pack. Back then, an eraser was my Ctrl+Z.',
+    },
+    {
+      story:
+        'Then came the EPAM training camp: a junior front-end program, React and Node.js – by then I had a real Ctrl+Z, and I used it a lot.',
     },
   ],
   skills: [
