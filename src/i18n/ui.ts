@@ -38,6 +38,7 @@ export interface UiText extends SectionTitles {
   phone: string
   email: string
   location: string
+  portfolio: string
   linkedin: string
   expertise: string
   languages: string
@@ -88,6 +89,7 @@ export const ui = {
     phone: 'Phone',
     email: 'E-mail',
     location: 'Location',
+    portfolio: 'Portfolio',
     linkedin: 'LinkedIn',
     expertise: 'Expertise',
     languages: 'Languages',
@@ -143,6 +145,7 @@ export const ui = {
     phone: 'Telefon',
     email: 'E-mail',
     location: 'Lakhely',
+    portfolio: 'Portfólió',
     linkedin: 'LinkedIn',
     expertise: 'Szakértelem',
     languages: 'Nyelvtudás',

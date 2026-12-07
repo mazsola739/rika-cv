@@ -26,6 +26,7 @@ export const contactBase = {
   // Masked on purpose: the phone number is not public (not even in the bundle or the PDF).
   phone: '+36 •• ••• ••••',
   email: 'mazsola39@gmail.com',
+  portfolio: 'mazsola739.github.io/mazsola739',
   linkedin: 'linkedin.com/in/mazsi39/',
   github: 'github.com/mazsola739',
   gitlab: 'gitlab.com/mazsola739',

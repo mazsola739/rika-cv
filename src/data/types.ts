@@ -12,6 +12,10 @@ export interface Contact {
   emailLabel?: string
   email: string
   location: string
+  /** Display form of the portfolio site, e.g. `someone.github.io/someone` */
+  portfolio: string
+  /** Shown instead of the portfolio address (fun version); the link still goes to the site. */
+  portfolioLabel?: string
   /** Display form, e.g. `linkedin.com/in/someone/` */
   linkedin: string
   /** Shown instead of the LinkedIn address (fun version); the link still goes to the profile. */

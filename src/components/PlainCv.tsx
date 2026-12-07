@@ -22,6 +22,7 @@ const labels = {
     education: 'Education',
     languages: 'Languages',
     phone: 'Phone: available on request',
+    portfolio: 'Portfolio',
     site: 'Online CV',
   },
   hu: {
@@ -34,6 +35,7 @@ const labels = {
     education: 'Tanulmányok',
     languages: 'Nyelvtudás',
     phone: 'Telefon: kérésre',
+    portfolio: 'Portfólió',
     site: 'Online önéletrajz',
   },
 } satisfies Record<Lang, Record<string, string>>
@@ -95,7 +97,8 @@ export function PlainCv({ lang }: { lang: Lang }) {
         {cv.contact.location} | <a href={`mailto:${cv.contact.email}`}>{cv.contact.email}</a> | <a href={linkedin}>{linkedin}</a>
       </p>
       <p>
-        {t.phone} | <a href={`https://${cv.contact.github}`}>{`https://${cv.contact.github}`}</a> |{' '}
+        {t.phone} | {t.portfolio}: <a href={`https://${cv.contact.portfolio}/`}>{`https://${cv.contact.portfolio}/`}</a> |{' '}
+        <a href={`https://${cv.contact.github}`}>{`https://${cv.contact.github}`}</a> |{' '}
         <a href={`https://${cv.contact.gitlab}`}>{`https://${cv.contact.gitlab}`}</a> | {t.site}:{' '}
         <a href={siteUrl(lang)}>{siteUrl(lang)}</a>
       </p>
