@@ -71,7 +71,7 @@
   color-scheme: only light; /* no forced dark mode (see index.html) */
 
   --c-page: #ffffff;
-  --c-ink: #121212;
+  --c-ink: #2a2a2a; /* dark graphite: softer than black, still high contrast on white (about 14:1) */
   --c-band-top: #ebebeb;
   --c-band-bottom: #ebebeb;
 
