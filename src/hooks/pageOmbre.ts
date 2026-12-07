@@ -19,6 +19,9 @@ export function usePageOmbre(page: RefObject<HTMLElement | null>, key: string) {
     if (!root) return
 
     const measure = () => {
+      // PDF (scripts/pdf.mjs): data-pdf pushes the footer to the bottom of the last page. Keep the colours measured
+      // before that, as on the screen – over the empty stretch the rainbow would jump straight to violet.
+      if ('pdf' in document.documentElement.dataset) return
       // The middle of every coloured element; the hidden copy of an unstacked block (display: none) has no height.
       const centres = [...root.querySelectorAll<HTMLElement>('[data-ombre]')]
         .map((element) => ({ element, box: element.getBoundingClientRect() }))
