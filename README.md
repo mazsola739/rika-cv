@@ -5,10 +5,10 @@ working just like a dark/light theme toggle, in **Hungarian** and **English**.
 
 | Pro | Fun |
 | --- | --- |
-| black & white, pill-shaped section titles fading from black to dark grey down the page, Archivo Black + Montserrat | the colours of the original PDF (pink header, crimson ring, lilac footer) and a page-wide rainbow from crimson at the top to violet at the bottom, with clay-look flower, butterfly and star stickers; Short Stack + Kode Mono 🦄 |
+| black & white, dark graphite text, pill-shaped section titles fading from black to grey down the page, Archivo Black + Montserrat | the colours of the original PDF (pink header, crimson ring, lilac footer) and a soft rainbow from rose red at the top through lemon, green and sky blue to violet at the bottom, with clay-look flower, butterfly and star stickers; Short Stack + Kode Mono 🦄 |
 
 The page has a **header** (photo, name, title, introduction), a two-column body (contact, expertise, languages |
-experience, projects, education) and a **footer** (skill rings in one row, and the small print: a playful one in the
+projects, experience, education) and a **footer** (skill rings in one row, and the small print: a playful one in the
 fun version, a serious one in the pro version).
 
 ## Stack
@@ -27,15 +27,20 @@ bun run build    # type-check + production build into dist/
 bun run preview  # serve the production build
 bun run lint     # oxlint
 bun run pdf      # after a build: print the six PDFs and the static text HTML into dist/cv/ (headless Chrome via Playwright)
+bun run pdf:private  # after a build: pro and text PDFs with the real phone number, into the git-ignored cv.local/
 ```
 
 ## The PDFs
 
 The PDF button in the toolbar downloads the version and language on screen as a PDF (`Erika-Rostas-CV-<mode>-<lang>.pdf`).
-The four PDFs are made at deploy time by `scripts/pdf.mjs`: headless Chromium (Playwright) prints the built site onto
+The PDFs are made at deploy time by `scripts/pdf.mjs`: headless Chromium (Playwright) prints the built site onto
 A4 pages – the desktop layout, 1180 px wide, scaled to the paper's width, with vector text and without the switches.
 The print rules in `src/index.css` keep blocks whole, give the pages after the first a little room at the top, and put
-the footer at the bottom of the last page. Locally the script uses the installed Chrome or Edge.
+the footer at the bottom of the last page. The skill rings are printed as a picture, so text readers (applicant
+tracking systems, AI) don't take the playful percentages as data. Locally the script uses the installed Chrome or Edge.
+
+The public site and PDFs keep the phone number masked. `bun run pdf:private` reads it from `cv.local/phone.txt`
+(git-ignored, never deployed) and prints private pro and text copies into `cv.local/`, to attach when applying directly.
 
 ### The plain-text CV
 
@@ -54,10 +59,13 @@ prerendered, so crawlers that don't run JavaScript get the static HTML above ins
 
 - The title has two parts, `Full-stack Developer | AI-Assisted Software Engineering`: each part gets its own line.
 - The right column starts with the own project (the board game), followed by the development work and, in a section
-  of its own, the other jobs (`otherExperience`). The fun version keeps one list of jobs, then the projects.
-- The contact list has a fifth row, the GitHub profile; contact links are not underlined.
-- Expertise lists the skills one by one, in two columns; the footer keeps the skill rings in both versions. The
-  plain-text CV shows the same skills in groups (`skillGroups`), without levels.
+  of its own, the other jobs (`otherExperience`). The fun version has the same sections in the same order.
+- The contact list: phone (masked, "available on request"), e-mail, place with the preferred work mode, portfolio,
+  LinkedIn, GitHub and GitLab; contact links are not underlined. The fun version shows playful labels for some of them.
+- Expertise lists the skills in groups; the footer keeps the skill rings in both versions. The plain-text CV shows the
+  same groups (`skillGroups`), without levels, and the exact months of the EPAM jobs (`exactPeriod`).
+- Education (the EPAM trainings and high school) sits in the left column under the languages on desktop and in the
+  PDF, and at the end of the CV on phones.
 
 ## Link previews
 
@@ -80,14 +88,16 @@ so every shared link previews the English pro CV.
   `invisible` + `inert`, marked `data-version`, which the `fun:` variant respects). The slot is as tall as the
   taller version, so the bands, title bars and corner shapes are in exactly the same place in both versions and
   the switch only recolours them. The experience, projects and education blocks are not stacked (`stacked={false}`):
-  their versions differ so much in length that the shorter one would leave a big empty gap.
+  their versions and languages differ so much in length that the shorter one would leave a big empty gap, so only the
+  shown copy takes room.
 
 ## Animations
 
 - Shapes and blocks animate in when they scroll into view: `ref={reveal}` + `data-reveal="<kind>"`
   (`src/hooks/reveal.ts`, one shared IntersectionObserver), the motion itself is CSS in `src/index.css`:
   corner shapes slide in from outside the page, the photo ring pops and its bar slides in along the diagonal,
-  the colour bands wipe in, section bars grow from the middle, lists rise in one by one, skill rings fill up.
+  the colour bands and the section title bars wipe in from the left, lists rise in one by one, skill rings fill up.
+  The same motion in both versions; only the fun decorations (flowers opening around the photo, butterflies) are its own.
 - Skill rings fill again whenever their version becomes the visible one.
 - Fun version: the butterflies flutter away when the mouse comes close, and now and then while scrolling, then settle
   back (`src/hooks/butterflies.ts`; each one rests a while after a flight).
