@@ -277,8 +277,8 @@
   }
 
   /*
-   * Pro: section title bars wipe in from the left, like the colour bands, their round end leading (the clip keeps the
-   * pill's own rounding) – and slide a little to the right as they come.
+   * Section title bars wipe in from the left, like the colour bands, their round end leading (the clip keeps the
+   * pill's own rounding) – and slide a little to the right as they come. The same in both versions.
    */
   [data-reveal='section'] > h2 {
     clip-path: inset(0 round 9999px);
@@ -289,24 +289,6 @@
   [data-reveal='section']:not([data-shown]) > h2 {
     clip-path: inset(0 100% 0 0 round 9999px);
     translate: -1.5rem 0;
-  }
-
-  /* Fun: the title pills bounce in (a little too big, then settle) instead of wiping in. */
-  [data-reveal='section'] > h2 {
-    @variant fun {
-      clip-path: none;
-      transition:
-        scale 750ms cubic-bezier(0.34, 1.7, 0.64, 1),
-        opacity 300ms ease-out;
-    }
-  }
-  [data-reveal='section']:not([data-shown]) > h2 {
-    @variant fun {
-      clip-path: none;
-      translate: none;
-      scale: 0.4;
-      opacity: 0;
-    }
   }
 
   /* Colour bands wipe in from the left. */

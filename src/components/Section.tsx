@@ -10,13 +10,13 @@ interface SectionProps {
 
 /**
  * A titled CV block. The title pill takes the colour of its height on the page (`data-ombre`, see usePageOmbre):
- * black fading to dark grey in the pro version, a rainbow from crimson to violet in the fun one, where it also has
+ * black fading to grey in the pro version, a soft rainbow from rose red to violet in the fun one, where it also has
  * little flowers at its ends.
  */
 export function Section({ title, children, className = '' }: SectionProps) {
   const id = useId()
   return (
-    // data-reveal="section": the title bar grows out of its middle when the section scrolls into view.
+    // data-reveal="section": the title bar wipes in from the left when the section scrolls into view (both versions).
     // The pill is 2.75rem high in both versions (--title-half in index.css), so everything lines up when switching.
     // A long title may wrap on a phone: balanced lines, a little room above and below.
     <section ref={reveal} data-reveal="section" aria-labelledby={id} className={className}>
