@@ -12,13 +12,17 @@ interface CopyrightProps {
    * of the live site (`href`), so it works in the PDF too; on the page it switches in place.
    */
   hint?: { label: string; href: string; onClick: (origin: Point) => void }
+  /** Fun version: a small support link (GitHub Sponsors) after the small print. */
+  sponsor?: string
 }
+
+const SPONSOR_URL = 'https://mazsola739.github.io/mazsola739/support/'
 
 /**
  * The small print at the very bottom of the page: serious in the pro version, playful in the fun one. ʚїɞ before the name:
  * the little butterfly Rika used to send in chats (the favicon too).
  */
-export function Copyright({ text, hint }: CopyrightProps) {
+export function Copyright({ text, hint, sponsor }: CopyrightProps) {
   return (
     <p className="text-center text-xs leading-relaxed">
       <span className="opacity-75 fun:opacity-90">
@@ -37,6 +41,19 @@ export function Copyright({ text, hint }: CopyrightProps) {
             className="cursor-pointer font-semibold underline-offset-4 hover:underline"
           >
             {hint.label}
+          </a>
+        </>
+      )}
+      {sponsor && (
+        <>
+          {' · '}
+          <a
+            href={SPONSOR_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold underline-offset-4 hover:underline"
+          >
+            {sponsor}
           </a>
         </>
       )}

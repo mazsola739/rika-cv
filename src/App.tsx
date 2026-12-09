@@ -148,6 +148,7 @@ export default function App() {
                 <Copyright
                   text={cvs[version][l].copyright}
                   hint={version === 'pro' ? { label: ui[l].funHint, href: funUrl(l), onClick: toggleMode } : undefined}
+                  sponsor={version === 'fun' ? ui[l].sponsor : undefined}
                 />
               )}
             </VersionSlot>
