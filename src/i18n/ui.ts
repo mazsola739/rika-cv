@@ -33,6 +33,8 @@ export interface UiText extends SectionTitles {
   toFun: string
   /** Reminder in the pro version that there is a fun one too. */
   funHint: string
+  /** Fun version: the support (GitHub Sponsors) link after the small print. */
+  sponsor: string
 
   contact: string
   phone: string
@@ -84,6 +86,7 @@ export const ui = {
     toPro: 'Switch to the professional CV',
     toFun: 'Switch to the fun CV',
     funHint: 'There’s a more colourful side of me too 🦄',
+    sponsor: 'Sponsor me',
 
     contact: 'Contact',
     phone: 'Phone',
@@ -140,6 +143,7 @@ export const ui = {
     toPro: 'Váltás a szakmai önéletrajzra',
     toFun: 'Váltás a vicces önéletrajzra',
     funHint: 'Van egy színesebb énem is 🦄',
+    sponsor: 'Támogass',
 
     contact: 'Kapcsolat',
     phone: 'Telefon',

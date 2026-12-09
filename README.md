@@ -142,6 +142,11 @@ The site lives at **https://mazsola739.github.io/rika-cv/**.
 from the Actions tab) is also published to GitHub Pages. The Vite `base` is relative (`./`), so the build works under
 any sub-path (here `/rika-cv/`).
 
+## Support
+
+If this project helps you, you can [sponsor me](https://mazsola739.github.io/mazsola739/support/) 🦄 (GitHub Sponsors).
+The fun version of the site links there too, after the small print.
+
 ## License
 
 The code is under the [MIT License](LICENSE). The content of the CV (texts and photo) is mine and not covered by it: all rights reserved.
