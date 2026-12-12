@@ -73,11 +73,11 @@ export default function App() {
               <VersionSlot mode={mode} lang={lang}>{(version, l) => <ContactSection contact={cvs[version][l].contact} />}</VersionSlot>
               {/* Not stacked: the fun list is longer, and would leave a gap under the pro one. */}
               <VersionSlot mode={mode} lang={lang} stacked={false}>
-                {(version, l) => <ListSection titleKey="expertise" items={cvs[version][l].expertise} />}
+                {(version, l) => <ListSection titleKey="expertise" items={cvs[version][l].expertise} version={version} />}
               </VersionSlot>
               {/* Not stacked either: the fun version lists a few made-up languages too. */}
               <VersionSlot mode={mode} lang={lang} stacked={false}>
-                {(version, l) => <ListSection titleKey="languages" items={cvs[version][l].languages} />}
+                {(version, l) => <ListSection titleKey="languages" items={cvs[version][l].languages} version={version} />}
               </VersionSlot>
               {/*
                 Pro, desktop (and the PDF): education under the languages, where the left column is empty otherwise.
