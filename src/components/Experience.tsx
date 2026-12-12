@@ -58,7 +58,7 @@ export function ExperienceSection({ jobs, other = false }: { jobs: Job[]; other?
   const titles = useSectionTitles()
   return (
     <Section title={other ? titles.otherExperience : titles.experience}>
-      <div className="space-y-6">
+      <div className="space-y-8">
         {/* Index keys: the entries stay mounted when the language changes, so they don't animate in again. */}
         {jobs.map((job, index) => (
           <JobEntry key={index} job={job} />
@@ -73,7 +73,7 @@ export function ProjectsSection({ projects }: { projects: Job[] }) {
   const titles = useSectionTitles()
   return (
     <Section title={titles.projects}>
-      <div className="space-y-6">
+      <div className="space-y-8">
         {projects.map((project, index) => (
           <JobEntry key={index} job={project} />
         ))}
