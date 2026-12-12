@@ -17,6 +17,9 @@ fun version, a serious one in the pro version).
 - [Vite](https://vite.dev) + [React](https://react.dev) + TypeScript
 - [Tailwind CSS v4](https://tailwindcss.com) – the two versions are a custom `fun:` variant
 - [oxlint](https://oxc.rs) for linting, self-hosted fonts via [Fontsource](https://fontsource.org)
+- Icons in `src/assets/tech/`: technology logos from [Simple Icons](https://simpleicons.org) (CC0) and [Devicon](https://devicon.dev) (MIT),
+  the round expertise and language icons from [Tabler Icons](https://tabler.io/icons) (MIT). They are single-colour
+  CSS masks, so they take the grey (or the rainbow) of their height on the page. The logos belong to their owners.
 
 ## Scripts
 

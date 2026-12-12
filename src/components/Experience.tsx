@@ -2,6 +2,8 @@ import type { Education, Job } from '../data/types'
 import { reveal } from '../hooks/reveal'
 import { useSectionTitles, useText } from '../i18n/context'
 import { BulletList, Section } from './Section'
+import { TechRow } from './TechRow'
+import { techItems } from './techIcons'
 
 function JobEntry({ job }: { job: Job }) {
   const t = useText()
@@ -24,7 +26,16 @@ function JobEntry({ job }: { job: Job }) {
       </header>
 
       {job.intro && <p className="leading-relaxed hyphens-auto sm:text-justify">{job.intro}</p>}
-      {job.highlights && <BulletList items={job.highlights} />}
+      {job.highlights && (
+        <>
+          <BulletList items={job.highlights.filter((line) => !techItems(line))} />
+          {/* the "Tech: …" bullet becomes a row of logos with their names */}
+          {job.highlights.map((line) => {
+            const tech = techItems(line)
+            return tech && <TechRow key={line} items={tech} />
+          })}
+        </>
+      )}
 
       {job.project && (
         <>

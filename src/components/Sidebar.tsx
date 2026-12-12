@@ -4,7 +4,9 @@ import { reveal } from '../hooks/reveal'
 import { useSectionTitles, useText } from '../i18n/context'
 import type { UiText } from '../i18n/ui'
 import { BriefcaseIcon, GitHubIcon, GitLabIcon, HomeIcon, LinkedInIcon, MailIcon, PhoneIcon } from './icons'
-import { BulletList, Section } from './Section'
+import { IconList } from './IconList'
+import { Section } from './Section'
+import { ICON_SETS } from './techIcons'
 
 interface ContactRow {
   icon: ComponentType<SVGProps<SVGSVGElement>>
@@ -65,13 +67,17 @@ export function ContactSection({ contact }: { contact: Contact }) {
   )
 }
 
-/** A titled flower-bullet list (expertise, languages). */
-export function ListSection({ titleKey, items }: { titleKey: 'expertise' | 'languages'; items: string[] }) {
+const LIST_ICONS = {
+  pro: { expertise: ICON_SETS.proExpertise, languages: ICON_SETS.proLanguages },
+  fun: { expertise: ICON_SETS.funExpertise, languages: ICON_SETS.funLanguages },
+}
+
+/** A titled list (expertise, languages) with a round icon in front of every item, like the contact rows. */
+export function ListSection({ titleKey, items, version }: { titleKey: 'expertise' | 'languages'; items: string[]; version: 'pro' | 'fun' }) {
   const titles = useSectionTitles()
   return (
     <Section title={titles[titleKey]}>
-      {/* A long list (the pro expertise, one skill per line) in two columns. */}
-      <BulletList items={items} className={`pl-10 fun:pl-8 ${items.length > 10 ? 'columns-2 gap-8 *:break-inside-avoid' : ''}`} animate />
+      <IconList items={items} icons={LIST_ICONS[version][titleKey]} />
     </Section>
   )
 }
