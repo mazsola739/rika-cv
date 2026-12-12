@@ -86,7 +86,7 @@ export function EducationSection({ items }: { items: Education[] }) {
   const titles = useSectionTitles()
   return (
     <Section title={titles.education}>
-      <div ref={reveal} data-reveal="up" className="space-y-4">
+      <div ref={reveal} data-reveal="up" className="space-y-4 print:break-inside-avoid">
         {items.map((item, index) => (
           <div key={item.school ?? index}>
             {item.school && <h3 className="font-heading text-base font-semibold">{item.school}</h3>}
