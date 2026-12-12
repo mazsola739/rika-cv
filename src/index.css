@@ -198,7 +198,7 @@
     --photo: 16rem;
   }
   @variant lg {
-    --px: 4rem;
+    --px: 2rem;
     --pt: 7rem;
     --pb: 1.5rem;
   }
