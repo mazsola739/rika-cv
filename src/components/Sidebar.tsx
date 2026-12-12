@@ -35,7 +35,7 @@ export function ContactSection({ contact }: { contact: Contact }) {
   const titles = useSectionTitles()
   return (
     <Section title={titles.contact}>
-      <ul ref={reveal} data-reveal="stagger" className="space-y-3">
+      <ul ref={reveal} data-reveal="stagger" className="space-y-2">
         {contactRows(contact, t).map(({ icon: Icon, label, text, note, href }) => (
           <li key={label} className="flex items-center gap-4">
             {/* The colour of its height on the page (page ombre). */}
