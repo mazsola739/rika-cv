@@ -54,16 +54,33 @@ function JobEntry({ job }: { job: Job }) {
   )
 }
 
+/**
+ * Jobs or projects under one title, with a thin line between two of them, in the colour of its height on the page
+ * (page ombre). An entry is never split between two pages when printed.
+ */
+function EntryList({ entries }: { entries: Job[] }) {
+  return (
+    <div className="space-y-16">
+      {/* Index keys: the entries stay mounted when the language changes, so they don't animate in again. */}
+      {entries.map((entry, index) => (
+        <div key={index} className="relative print:break-inside-avoid">
+          {/*
+            The line hangs in the middle of the gap above its entry. data-entry-line: in the PDFs it is hidden where
+            a page break falls there, so no page starts with a stray line (scripts/pdf.mjs).
+          */}
+          {index > 0 && <div aria-hidden data-ombre data-entry-line className="absolute inset-x-0 -top-8 h-px bg-(--ombre-color) opacity-60" />}
+          <JobEntry job={entry} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export function ExperienceSection({ jobs, other = false }: { jobs: Job[]; other?: boolean }) {
   const titles = useSectionTitles()
   return (
     <Section title={other ? titles.otherExperience : titles.experience}>
-      <div className="space-y-6">
-        {/* Index keys: the entries stay mounted when the language changes, so they don't animate in again. */}
-        {jobs.map((job, index) => (
-          <JobEntry key={index} job={job} />
-        ))}
-      </div>
+      <EntryList entries={jobs} />
     </Section>
   )
 }
@@ -73,11 +90,7 @@ export function ProjectsSection({ projects }: { projects: Job[] }) {
   const titles = useSectionTitles()
   return (
     <Section title={titles.projects}>
-      <div className="space-y-6">
-        {projects.map((project, index) => (
-          <JobEntry key={index} job={project} />
-        ))}
-      </div>
+      <EntryList entries={projects} />
     </Section>
   )
 }
@@ -86,7 +99,7 @@ export function EducationSection({ items }: { items: Education[] }) {
   const titles = useSectionTitles()
   return (
     <Section title={titles.education}>
-      <div ref={reveal} data-reveal="up" className="space-y-4">
+      <div ref={reveal} data-reveal="up" className="space-y-4 print:break-inside-avoid">
         {items.map((item, index) => (
           <div key={item.school ?? index}>
             {item.school && <h3 className="font-heading text-base font-semibold">{item.school}</h3>}

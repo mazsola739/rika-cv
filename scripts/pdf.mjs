@@ -154,6 +154,22 @@ async function drawAsPictures(page) {
   await settle(page)
 }
 
+/**
+ * The line between two jobs (data-entry-line) is hidden where a page break falls between it and the end of its entry:
+ * the entry is then printed on the next page (entries are never split), and the line would be left alone at its top.
+ */
+const hideLinesAtBreaks = (page) =>
+  page.evaluate(
+    ({ first, next }) => {
+      for (const line of document.querySelectorAll('[data-entry-line]')) {
+        const top = line.getBoundingClientRect().top + window.scrollY
+        const bottom = line.parentElement.getBoundingClientRect().bottom + window.scrollY
+        for (let edge = first; edge < bottom; edge += next) if (top < edge) line.style.visibility = 'hidden'
+      }
+    },
+    { first: FIRST_PAGE, next: NEXT_PAGE },
+  )
+
 const print = (page) => page.pdf({ format: 'A4', scale: SCALE, printBackground: true })
 
 const browser = await launch()
@@ -168,6 +184,7 @@ try {
     await settle(page)
     if (PRIVATE) await showPhone(page)
     await drawAsPictures(page)
+    await hideLinesAtBreaks(page)
 
     // First print: how many pages. Then make the page exactly that many pages high, so the footer and the bottom-left
     // shapes sit at the bottom of the last page (data-pdf in index.css) – unless that would add a page.
